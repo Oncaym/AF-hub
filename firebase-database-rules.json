@@ -237,7 +237,7 @@
           "by": { ".validate": "newData.val() == 'leo' || newData.val() == 'jaesik'" },
           "to": { ".validate": "newData.val() == 'leo' || newData.val() == 'jaesik'" },
           "at": { ".validate": "newData.isNumber()" },
-          "reply": { ".validate": "newData.val() == 'way' || newData.val() == 'two' || newData.val() == 'away'" },
+          "reply": { ".validate": "newData.val() == 'way' || newData.val() == 'two' || newData.val() == 'away' || newData.val() == 'meeting'" },
           "replyAt": { ".validate": "newData.isNumber()" },
           "replyBy": { ".validate": "newData.val() == 'leo' || newData.val() == 'jaesik'" },
           "replyPushed": { ".validate": "newData.isNumber()" },
@@ -254,6 +254,8 @@
             ".validate": "($who == 'leo' || $who == 'jaesik') && newData.hasChildren(['at', 'until'])",
             "at": { ".validate": "newData.isNumber()" },
             "until": { ".validate": "newData.isNumber()" },
+            // 📅 "in Jean's meeting" (Leo 12-03: Thursdays at 2, he taps it himself)
+            "why": { ".validate": "newData.val() == 'meeting'" },
             "$other": { ".validate": false }
           }
         },

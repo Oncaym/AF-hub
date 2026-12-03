@@ -40,6 +40,7 @@ export const REPLIES = {
   way: { title: '🏃 Leo: on my way' },
   two: { title: '⏱ Leo: there in 2 minutes' },
   away: { title: '🚶 Leo: away from my desk — coming as soon as I\'m back' },
+  meeting: { title: '📅 Leo: in a meeting — coming right after' },
 };
 const clock = ms => new Date(ms).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
 

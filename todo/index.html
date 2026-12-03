@@ -196,6 +196,7 @@
       <div class="line"><span>🚶 Away from my desk for about</span>
         <button class="btn" type="button" data-min="5">5 min</button><button class="btn" type="button" data-min="15">15 min</button>
         <button class="btn" type="button" data-min="30">30 min</button><button class="btn" type="button" data-min="60">1 hour</button>
+        <button class="btn" type="button" data-meeting="1">📅 In Jean’s meeting (till 2:45)</button>
         <button class="btn" type="button" data-min="0">Cancel</button></div>
     </div>
     <section class="callbar" id="callBar" hidden></section>
@@ -737,8 +738,10 @@
   // Leo answers On my way / 2 minutes / Away from my desk → Jaesik's devices ring with it.
   let call = null, away = {}, callBusy = false, lastCallHtml = null;
   const CALL_OPEN = 15 * 60e3, CALL_SHOW = 30 * 60e3;
-  const REPLY = { way: '🏃 On my way', two: '⏱ There in 2 minutes', away: '🚶 Away from my desk — I’ll come as soon as I’m back' };
-  const REPLY_THEM = { way: '🏃 on my way', two: '⏱ there in 2 minutes', away: '🚶 away from my desk — coming as soon as I’m back' };
+  const REPLY = { way: '🏃 On my way', two: '⏱ There in 2 minutes', meeting: '📅 In a meeting — I’ll come right after', away: '🚶 Away from my desk — I’ll come as soon as I’m back' };
+  const REPLY_THEM = { way: '🏃 on my way', two: '⏱ there in 2 minutes', meeting: '📅 in a meeting — coming right after', away: '🚶 away from my desk — coming as soon as I’m back' };
+  // 📅 Jean's project meeting: Thursdays at 2, usually till 2:45 (Leo 12-03). Leo taps it himself before the meeting.
+  const MEETING = { label: 'Jean’s project meeting', short: 'Jean’s meeting', end: [14, 45] };
   const clock = ms => { const d = new Date(ms); return d.getHours() + ':' + pad(d.getMinutes()); };
   const minsAgo = ms => { const m = Math.floor((Date.now() - ms) / 60000); return m <= 0 ? 'just now' : m === 1 ? '1 min ago' : m + ' min ago'; };
   const callLive = () => !!(call && call.at && !call.closed && Date.now() - call.at < CALL_SHOW);
@@ -757,7 +760,9 @@
     const live = callLive(), a = awayOf(CALLEE);
     let h = '';
     if (me === CALLER) {
-      const awayLine = a ? '<div class="awayline">🚶 ' + esc(name(CALLEE)) + ' stepped away at ' + clock(a.at) + ' · back about ' + clock(a.until) + '. A call still rings his phone.</div>' : '';
+      const awayLine = !a ? '' : a.why === 'meeting'
+        ? '<div class="awayline">📅 ' + esc(name(CALLEE)) + ' is in ' + MEETING.label + ' until about ' + clock(a.until) + ' — he’ll come right after. A call still rings his phone.</div>'
+        : '<div class="awayline">🚶 ' + esc(name(CALLEE)) + ' stepped away at ' + clock(a.at) + ' · back about ' + clock(a.until) + '. A call still rings his phone.</div>';
       if (!live) h = '<button class="btn go call" type="button" data-call="ring">📣 ' + esc(name(CALLEE)) + ', come to my office</button>' + awayLine;
       else if (call.reply) {
         h = '<div class="cstate ok"><b>' + esc(name(CALLEE)) + ': ' + (REPLY_THEM[call.reply] || '') + '</b> <span class="dim">· answered ' + clock(call.replyAt) + ' · you called ' + clock(call.at) + '</span></div>' +
@@ -771,7 +776,7 @@
           '<div class="line"><button class="btn go small" type="button" data-call="here">✓ He’s here</button><button class="btn small" type="button" data-call="cancel">Cancel</button></div>';
       }
     } else if (me === CALLEE && live) {
-      const btns = cur => '<div class="line">' + ['way', 'two', 'away'].filter(k => k !== cur).map(k => '<button class="btn ' + (cur ? 'small' : 'big') + (k === 'way' && !cur ? ' go' : '') + '" type="button" data-call="' + k + '">' + (cur ? 'Now: ' : '') + REPLY[k] + '</button>').join('') +
+      const btns = cur => '<div class="line">' + ['way', 'two', 'meeting', 'away'].filter(k => k !== cur).map(k => '<button class="btn ' + (cur ? 'small' : 'big') + (k === 'way' && !cur ? ' go' : '') + '" type="button" data-call="' + k + '">' + (cur ? 'Now: ' : '') + REPLY[k] + '</button>').join('') +
         (cur ? '<button class="btn small" type="button" data-call="here">✓ I’m there</button>' : '') + '</div>';
       h = !call.reply
         ? '<div class="cstate alert"><b>📣 ' + esc(name(CALLER)) + ' wants you in his office</b> <span class="dim">· called ' + clock(call.at) + ' (' + minsAgo(call.at) + ')</span></div>' + btns('')
@@ -791,7 +796,7 @@
       callRef().update({ closed: now, closedBy: me }).then(() => toast(k === 'cancel' ? 'Call cancelled' : 'Done'), fail);
     } else if (REPLY[k] && me === CALLEE && callLive()) {
       const up = [callRef().update({ reply: k, replyAt: now, replyBy: me })];
-      if (k !== 'away' && awayOf(me)) up.push(db.ref(BASE + '/away/' + me).remove());
+      if ((k === 'way' || k === 'two') && awayOf(me)) up.push(db.ref(BASE + '/away/' + me).remove());   // coming now: no longer away
       Promise.all(up).then(() => { toast('Sent to ' + name(CALLER)); callPing('reply'); }, fail);
     }
   });
@@ -808,8 +813,10 @@
   function paintAway() {
     if (me !== CALLEE) return;
     const a = awayOf(me);
-    $('awayBtn').textContent = a ? '🚶 Away till ' + clock(a.until) : '🚶 Away';
-    $('awayBtn').title = a ? 'Jaesik sees you are away. Tap when you are back at your desk.' : 'Tell Jaesik you are away from your desk';
+    const mtg = a && a.why === 'meeting';
+    $('awayBtn').textContent = !a ? '🚶 Away' : mtg ? '📅 In ' + MEETING.short + ' till ' + clock(a.until) : '🚶 Away till ' + clock(a.until);
+    $('awayBtn').title = !a ? 'Tell Jaesik you are away from your desk or in a meeting'
+      : mtg ? 'Jaesik sees you are in ' + MEETING.label + '. Tap when it is over.' : 'Jaesik sees you are away. Tap when you are back at your desk.';
     $('awayBtn').classList.toggle('go', !!a);
   }
   $('awayBtn').onclick = () => {
@@ -817,6 +824,14 @@
     $('awayBox').hidden = !$('awayBox').hidden;
   };
   $('awayBox').addEventListener('click', e => {
+    if (e.target.closest('[data-meeting]')) {   // until 2:45 today; if it already ran past that, half an hour from now
+      $('awayBox').hidden = true;
+      const now = Date.now(), end = new Date(); end.setHours(MEETING.end[0], MEETING.end[1], 0, 0);
+      const until = end.getTime() > now ? end.getTime() : now + 30 * 60e3;
+      db.ref(BASE + '/away/' + me).set({ at: now, until, why: 'meeting' }).then(() => { toast(name(CALLER) + ' sees: in ' + MEETING.short + ' until about ' + clock(until), 4000); paintAway(); },
+        er => toast('Not saved: ' + (er.message || er), 5000));
+      return;
+    }
     const b = e.target.closest('[data-min]'); if (!b) return;
     const min = +b.dataset.min; $('awayBox').hidden = true; if (!min) return;
     const now = Date.now(), until = now + min * 60e3;

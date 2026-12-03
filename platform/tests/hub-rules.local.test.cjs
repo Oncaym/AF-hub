@@ -160,5 +160,9 @@ c('Leo steps away', db4(LEO).write('/todo/leo-jaesik/away/leo', { at: 1, until: 
 c('Leo is back', db4(LEO).write('/todo/leo-jaesik/away/leo', null).allowed, true);
 c('away needs until', db4(LEO).write('/todo/leo-jaesik/away/leo', { at: 1 }).allowed, false);
 c('away only for Leo or Jaesik', db4(LEO).write('/todo/leo-jaesik/away/boss', { at: 1, until: 2 }).allowed, false);
+// 📅 (2026-12-03) in Jean's meeting; "in a meeting — coming right after"
+c('Leo is in a meeting', db4(LEO).write('/todo/leo-jaesik/away/leo', { at: 1, until: 2, why: 'meeting' }).allowed, true);
+c('only a meeting is a reason', db4(LEO).write('/todo/leo-jaesik/away/leo', { at: 1, until: 2, why: 'lunch' }).allowed, false);
+c('Leo answers in a meeting', db5(LEO).update(cl, { reply: 'meeting', replyAt: 2, replyBy: 'leo' }).allowed, true);
 console.log(`hub rules (local simulator): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

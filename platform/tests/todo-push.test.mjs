@@ -185,6 +185,7 @@ c('stops after 10 rings', callNotice({ by: 'jaesik', to: 'leo', at: N - 600000, 
 c('stops after 15 minutes', callNotice({ by: 'jaesik', to: 'leo', at: N - 16 * 60000 }, 'jaesik', N), null);
 c('closed call: quiet', callNotice({ by: 'jaesik', to: 'leo', at: N - 1000, closed: N }, 'jaesik', N), null);
 c('answer notice', replyNotice({ by: 'jaesik', to: 'leo', at: N - 60000, reply: 'way', replyAt: N - 1000, replyBy: 'leo' }, 'leo', N)?.title, '🏃 Leo: on my way');
+c('meeting answer', replyNotice({ by: 'jaesik', to: 'leo', at: N - 60000, reply: 'meeting', replyAt: N - 1000, replyBy: 'leo' }, 'leo', N)?.title, '📅 Leo: in a meeting — coming right after');
 c('away answer', replyNotice({ by: 'jaesik', to: 'leo', at: N - 60000, reply: 'away', replyAt: N - 1000, replyBy: 'leo' }, 'leo', N)?.title, '🚶 Leo: away from my desk — coming as soon as I\'m back');
 c('a changed answer is told again', !!replyNotice({ by: 'jaesik', to: 'leo', at: N - 60000, reply: 'way', replyAt: N - 1000, replyBy: 'leo', replyPushed: N - 50000 }, 'leo', N), true);
 c('an old answer is not told', replyNotice({ by: 'jaesik', to: 'leo', at: N - 600000, reply: 'way', replyAt: N - 300000, replyBy: 'leo' }, 'leo', N), null);
