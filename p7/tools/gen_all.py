@@ -279,16 +279,17 @@ for fk,(pg,clip,sheet,nm,shapes) in PLANS.items():
 # ---------------- Interior porcelain enamel wall panels (09 78 10) + station louvers LV-x (Leo 11-19)
 # Porcelain = walls tagged wall type 2 / 2A on the enlarged room plans KGS-A-407..410 (A-603: porcelain
 # enamel wall panel system on one side). Lengths are the outer face on those 1/2" plans (door openings
-# left out); heights 7'-6" at 290B (dimension next to note 13 on A-402) and 9'-6" at 290A (A-404,
-# windscreen height; the room wall has no own dimension). Drawn as bands on the A-139 / A-140 key plans.
+# left out); heights 9'-6" at both 290A and 290B (12-07: on A-402 the 7'-6" dim is to the canopy
+# soffit; the EPR 024 panel joints run to ~9'-6", same as A-404). Door D07 (pair of 3'-0", A-408)
+# taken out of Refuse 023 N (12-07). Drawn as bands on the A-139 / A-140 key plans.
 PORC=[ # id, zone, floor, (p0, p1) on the key plan, length ft, height ft, where
  ('EPR 024 N',      'EL-536','P139',((1425.0,1086.5),(1494.0,1086.5)), 8.25,7.5,'A-407 (wall type 2)'),
- ('EPR 024 W',      'EL-536','P139',((1425.0,1086.5),(1450.4,1164.5)), 9.8, 7.5,'A-407 (wall type 2, slanted)'),
- ('EPR 024 S',      'EL-536','P139',((1459.0,1164.5),(1494.0,1164.5)), 4.03,7.5,'A-407 (wall type 2, door left out)'),
- ("Cleaner's 025 S",'EL-536','P139',((1525.0,1164.5),(1565.0,1164.5)), 4.64,7.5,'A-410 (wall type 2A, door left out)'),
+ ('EPR 024 W',      'EL-536','P139',((1425.0,1086.5),(1450.4,1164.5)), 9.8, 9.5,'A-407 (wall type 2, slanted)'),
+ ('EPR 024 S',      'EL-536','P139',((1459.0,1164.5),(1494.0,1164.5)), 4.03,9.5,'A-407 (wall type 2, door left out)'),
+ ("Cleaner's 025 S",'EL-536','P139',((1525.0,1164.5),(1565.0,1164.5)), 4.64,9.5,'A-410 (wall type 2A, door left out)'),
  ("Cleaner's 021 N",'EL-535','P140',((715.0,335.0),(791.0,335.0)),     8.83,9.5,'A-409 (wall type 2A)'),
  ("Cleaner's 021 E",'EL-535','P140',((791.0,335.0),(791.0,402.0)),     8.67,9.5,'A-409 (wall type 2A, door left out)'),
- ('Refuse 023 N',   'EL-535','P140',((958.0,335.0),(1034.5,335.0)),   8.94,9.5,'A-408 (wall type 2A)'),
+ ('Refuse 023 N',   'EL-535','P140',((958.0,335.0),(1034.5,335.0)),   2.94,9.5,'A-408 (wall type 2A, 8.94\' less door D07 6\'-0")'),
  ('Refuse 023 W',   'EL-535','P140',((958.0,335.0),(958.0,387.0)),    5.72,9.5,'A-408 (wall type 2A)'),
  ('EPR 022 W',      'EL-535','P140',((958.0,387.0),(958.0,402.0)),    1.64,9.5,'A-408 (wall type 2, above door D06)'),
 ]
