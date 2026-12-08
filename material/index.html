@@ -149,6 +149,45 @@
   ].map(r => ({ scope:r[0], material:r[1], bid:r[2], order:r[3],
                 varD:r[3]==null?null:r[3]-r[2], varP:(r[3]==null||r[2]===0)?null:(r[3]-r[2])/r[2] }));
 
+  // P7 material price: proposal material budget vs vendor quotes / orders (2026-12-08).
+  // Bid = Forte  Package #7 _ Ver #3.xlsx (= Ver #4 proposal), Takeoff tab: qty x (material + accessories) for framing, qty x glass $/sf for glass
+  // (film = glass $/sf above $42), Material Total for everything else. Quotes from Y:\Forte _A-37811 Package #7\4. PO. Extech left out (not used).
+  const PRICE_P7 = [
+    ["KB", "Elevator – Curtain wall framing", "Kawneer Clearwall SSI", 173470, 91055, "Kawneer", "1190697E-003", "11/06/26", "Quote", "Clearwall SSI incl. 5-yr warranty. Net, FOB factory (prepaid freight).", "KB CW framing"],
+    ["KB", "Elevator – Glass", "13/16\" laminated low-iron, digital print", 87780, 89500.4, "OBE", "346427", "07/23/26 (rev 08/06)", "Quote", "1,916 sf @ $37.75 + polished edges $15,324 + setup $1,750. OBE job name reads “ADA Package 7-17th St” but sizes/sf match the KB elevators — confirm.", "KB elevator glass"],
+    ["KB", "Elevator – Protective film", "3M / INPS glass protective film", 17940, 22752.96, "INPS", "FILM26028", "07/31/26", "Quote", "FOB Longview TX, freight extra.", "KB film"],
+    ["KB", "Elevator – Glass canopy", "Laminated glass canopy", 26600, null, "", "", "", "", "", ""],
+    ["KB", "Elevator – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 15450, null, "", "", "", "", "", ""],
+    ["KB", "Elevator – Metal panels", "ACM / SS panels", 99060, null, "", "", "", "", "", ""],
+    ["KB", "Elevator – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 17640, 6531.8, "Morin", "00095226", "10/21/26", "Quote", "280 sf SLR-12-0 20 GA $5,196.80 + freight est. $1,335. Accessories, shop dwg, warranty not included (167 order shows ~$6.1k for those). Bid includes waterproofing.", "KB elevator roof"],
+    ["KB", "Elevator – Louvers", "Extruded alum. louver w/ bird screen", 3750, 8100, "ADE Group", "email 08/10/26", "08/10/26", "Quote", "Greenheck ESD-435, 8 louvers / 67 sf with bird screen (proposal 50 sf).", "KB elevator louvers"],
+    ["KB", "Elevator – Toe guard (perforated SS bevel guard)", "14 GA SS #4 perforated", 10120, null, "", "", "", "", "", ""],
+    ["KB", "Platform – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 160430, null, "", "", "", "", "", ""],
+    ["KB", "Platform – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 49915, null, "", "", "", "", "", ""],
+    ["KB", "Platform – Windscreen framing", "Kawneer 1600 CW", 109200, 66295, "Kawneer", "1191057E-001", "11/06/26", "Quote", "Kawneer 1600 windscreen CW.", "KB windscreen framing"],
+    ["KB", "Platform – Windscreen porcelain panels", "Porcelain enamel infill", 63200, null, "", "", "", "", "No quote yet. See mesh note.", ""],
+    ["KB", "Platform – Windscreen wire mesh", "SS woven wire mesh", 14375, 98414.5, "McNichols", "2026-3893512", "10/30/26", "Quote", "Techna 3150 316 mesh, 115 sheets (~4,220 sf) + 440 U-edging, incl. $977.60 freight. Proposal had only 125 sf mesh + 1,975 sf porcelain — if infill changed to mesh, compare with mesh + porcelain bids ($77,575).", "KB windscreen mesh"],
+    ["KB", "Platform – Louvers", "Extruded alum. louver w/ bird screen", 750, null, "", "", "", "", "", ""],
+    ["KB", "EMR – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 20300, null, "", "", "", "", "", ""],
+    ["KB", "EMR – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 7325, null, "", "", "", "", "", ""],
+    ["KB", "EMR – Porcelain panels", "Porcelain enamel panels", 33280, null, "", "", "", "", "Porcelain moved to control-area rooms (~440 sf). Extech not used — new quote needed.", ""],
+    ["KB", "EMR – Metal panels", "ACM / SS panels", 25850, null, "", "", "", "", "", ""],
+    ["KB", "EMR – Louvers", "Extruded alum. louver w/ bird screen", 2625, null, "", "", "", "", "", ""],
+    ["KB", "Stair – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 80040, null, "", "", "", "", "", ""],
+    ["KB", "Stair – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 22100, null, "", "", "", "", "", ""],
+    ["167", "Elevator – SSTL frame (T-mullion system)", "SS #4 T-mullion, corner plates, tabs", 220575, null, "", "", "", "", "No quote yet. Takeoff 12-08: 821 LF T-mullion (660 LF 1/2\" street + 161 LF 5/8\" platform).", ""],
+    ["167", "Elevator – Glass", "13/16\" laminated low-iron, digital print", 36330, null, "", "", "", "", "No 167 glass quote on file.", ""],
+    ["167", "Elevator – Protective film", "3M / INPS glass protective film", 11845, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Louvers", "Extruded alum. louver w/ bird screen", 3750, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Metal panels", "ACM / SS panels", 14700, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 17200, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Glass canopy", "Laminated glass canopy", 22600, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Glass barricade", "Laminated glass", 13015, null, "", "", "", "", "", ""],
+    ["167", "Elevator – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 13340, 13156.5, "Morin", "SO E46552 / PO 167-SJ-120326", "12/04/26", "Ordered", "250 sf SLR-12-0 + accessories $5,596.50, skid + freight est. $1,460, shop dwg $1,575, 20-yr warranty $4,525. Ack charges $1,027.89 tax — project is tax exempt, ask Morin to remove.", "167 elevator roof"],
+    ["167", "Elevator – Toe guard (perforated SS bevel guard)", "14 GA SS #4 perforated", 4320, null, "", "", "", "", "Bevel guard: buying from McNichols, RFQ pending. Takeoff 12-08: 172 LF (proposal 160 LF).", ""],
+  ].map(r => ({ st:r[0], scope:r[1], material:r[2], bid:r[3], order:r[4], vendor:r[5], ref:r[6], date:r[7], status:r[8], note:r[9], short:r[10],
+                varD:r[4]==null?null:r[4]-r[3], varP:(r[4]==null||r[3]===0)?null:(r[4]-r[3])/r[3] }));
+
   // Part catalog — stock-length extrusions (Jaesik's inventory procedure).
   // received = qty received (stock lengths); build = theoretical stock lengths the cut list needs.
   // The mutable counts (used / counted) live in each project's database, not here.
@@ -180,7 +219,11 @@
   ];
   const PROJDB = {}; PROJECTS.forEach(p => { PROJDB[p.id] = p.db; });
   // Price data per project (bid vs order). A project without a schedule shows a blank page.
-  const PRICE = { ac3: { rows: PRICE_AC3, src: 'Jaesik’s AC3 price schedule (snapshot)' } };
+  const PRICE = {
+    ac3: { rows: PRICE_AC3, src: 'Jaesik’s AC3 price schedule (snapshot)' },
+    p7:  { rows: PRICE_P7, detail: true, orderLabel: 'Quote', bidLabel: 'Proposal',
+           src: 'proposal Ver #4 material budget (Ver #3 estimate workbook) vs vendor quotes and orders in 4. PO, snapshot 12/08/26. Extech not included' },
+  };
 
   const cfg = window.AF_HUB_FIREBASE;
   if (!cfg || typeof firebase === 'undefined') { $('note').hidden = false; $('note').textContent = 'Could not load. Check the connection and reload.'; return; }
@@ -233,36 +276,56 @@
 
   // ---- Price tab ----------------------------------------------------------
   function renderPrice(proj) {
-    const rows = PRICE[proj].rows;
+    const P = PRICE[proj], rows = P.rows;
+    const L = P.orderLabel || 'Order', BL = P.bidLabel || 'Bid', q = L === 'Quote';
     const bidTotal = rows.reduce((a,r)=>a+r.bid,0);
-    const ordTotal = rows.filter(r=>r.order!=null).reduce((a,r)=>a+r.order,0);
-    const nOrd = rows.filter(r=>r.order!=null).length;
+    const priced = rows.filter(r=>r.order!=null);
+    const ordTotal = priced.reduce((a,r)=>a+r.order,0);
+    const bidPriced = priced.reduce((a,r)=>a+r.bid,0);
+    const nOrd = priced.length;
     const nOver = rows.filter(r=>r.varD!=null && r.varD>0).length;
-    const vart = ordTotal - bidTotal;
-    const chartRows = rows.filter(r=>r.varD!=null).map(r=>({ scope:r.scope, v:r.varD, fmt:svar(r.varD) }));
+    // AC3 keeps its original "order − all bid" variance; projects with quotes compare like for like (priced scopes only).
+    const base = P.detail ? bidPriced : bidTotal;
+    const vart = ordTotal - base;
+    const pct = v => base ? (v/base*100).toFixed(1)+'%' : '';
+    const label = r => P.detail ? (r.short || (r.st+' '+r.scope)) : r.scope;
+    const chartRows = rows.filter(r=>r.varD!=null).map(r=>({ scope:label(r), v:r.varD, fmt:svar(r.varD) }));
+    const dim = s => '<span style="color:var(--text-dim)">'+s+'</span>';
+    const head = P.detail
+      ? '<th class="l">Stn</th><th class="l">Scope</th><th>'+BL+' $</th><th>'+L+' $</th><th>Variance $</th><th>Var %</th><th class="l">Vendor / ref</th><th class="l">Status</th>'
+      : '<th class="l">Scope</th><th class="l">Material</th><th>'+BL+' $</th><th>'+L+' $</th><th>Variance $</th><th>Var %</th>';
+    const cls = r => r.varD==null ? '' : (r.varD>0 ? 'pos' : 'neg');
+    const body = rows.map(r => {
+      const nums = '<td>'+money(r.bid)+'</td>'+
+        '<td>'+(r.order==null?dim('—'):money(r.order))+'</td>'+
+        '<td class="'+cls(r)+'">'+(r.varD==null?'':svar(r.varD))+'</td>'+
+        '<td class="'+cls(r)+'">'+(r.varP==null?'':(r.varP>0?'+':'')+(r.varP*100).toFixed(1)+'%')+'</td>';
+      if (!P.detail) return '<tr><td class="l">'+esc(r.scope)+'</td><td class="l" style="color:var(--text-dim)">'+esc(r.material)+'</td>'+nums+'</tr>';
+      return '<tr><td class="l"><span class="chip">'+esc(r.st)+'</span></td>'+
+        '<td class="l" style="white-space:normal;min-width:280px;max-width:460px">'+esc(r.scope)+'<div style="color:var(--text-dim);font-size:12px;margin-top:2px;line-height:1.35">'+esc(r.material)+(r.note?' · '+esc(r.note):'')+'</div></td>'+nums+
+        '<td class="l" style="white-space:normal;min-width:120px">'+(r.vendor?esc(r.vendor)+'<div style="color:var(--text-dim);font-size:12px">'+esc(r.ref)+(r.date?' · '+esc(r.date):'')+'</div>':dim('—'))+'</td>'+
+        '<td class="l">'+(r.status?esc(r.status):dim('not quoted'))+'</td></tr>';
+    }).join('');
+    const totRow = P.detail
+      ? '<tr class="total"><td class="l" colspan="2">Total — all scopes</td><td>'+money(bidTotal)+'</td><td>'+money(ordTotal)+'</td><td></td><td></td><td></td><td></td></tr>'+
+        '<tr class="total"><td class="l" colspan="2">Priced scopes only ('+nOrd+')</td><td>'+money(bidPriced)+'</td><td>'+money(ordTotal)+'</td>'+
+          '<td class="'+(vart<0?'neg':'pos')+'">'+svar(vart)+'</td><td class="'+(vart<0?'neg':'pos')+'">'+pct(vart)+'</td><td></td><td></td></tr>'
+      : '<tr class="total"><td class="l">Total</td><td></td><td>'+money(bidTotal)+'</td><td>'+money(ordTotal)+'</td>'+
+          '<td class="'+(vart<0?'neg':'pos')+'">'+svar(vart)+'</td><td class="'+(vart<0?'neg':'pos')+'">'+pct(vart)+'</td></tr>';
     $('view').innerHTML =
-      '<div class="card"><h2>Variance by scope — ordered to date</h2>'+
-        '<p class="sub">Order price minus bid. <span style="color:var(--red)">Red = over bid</span>, <span style="color:var(--green)">green = under</span>. Source: '+esc(PRICE[proj].src)+'. Scopes not yet ordered are left out, so totals will move.</p>'+
+      '<div class="card"><h2>Variance by scope — '+(q?'quoted':'ordered')+' to date</h2>'+
+        '<p class="sub">'+L+' price minus '+BL.toLowerCase()+'. <span style="color:var(--red)">Red = over</span>, <span style="color:var(--green)">green = under</span>. Source: '+esc(P.src)+'. Scopes not yet '+(q?'quoted':'ordered')+' are left out, so totals will move.</p>'+
         divergeChart(chartRows)+
       '</div>'+
       '<div class="kpis">'+
-        '<div class="kpi"><div class="l">Total Bid</div><div class="v">'+money(bidTotal)+'</div><div class="s">all scopes</div></div>'+
-        '<div class="kpi"><div class="l">Ordered to date</div><div class="v">'+money(ordTotal)+'</div><div class="s">'+nOrd+' of '+rows.length+' scopes</div></div>'+
-        '<div class="kpi"><div class="l">Variance to date</div><div class="v '+(vart<0?'neg':'pos')+'">'+svar(vart)+'</div><div class="s">'+(vart/bidTotal*100).toFixed(1)+'%</div></div>'+
-        '<div class="kpi"><div class="l">Scopes over bid</div><div class="v pos">'+nOver+'</div><div class="s">ordered above bid</div></div>'+
+        '<div class="kpi"><div class="l">Total '+BL+'</div><div class="v">'+money(bidTotal)+'</div><div class="s">all scopes'+(P.detail?' (material only)':'')+'</div></div>'+
+        '<div class="kpi"><div class="l">'+(q?'Quoted / ordered':'Ordered to date')+'</div><div class="v">'+money(ordTotal)+'</div><div class="s">'+nOrd+' of '+rows.length+' scopes</div></div>'+
+        '<div class="kpi"><div class="l">Variance to date</div><div class="v '+(vart<0?'neg':'pos')+'">'+svar(vart)+'</div><div class="s">'+pct(vart)+(P.detail?' of '+BL.toLowerCase()+' for those scopes':'')+'</div></div>'+
+        '<div class="kpi"><div class="l">Scopes over '+BL.toLowerCase()+'</div><div class="v pos">'+nOver+'</div><div class="s">'+(q?'priced':'ordered')+' above '+BL.toLowerCase()+'</div></div>'+
       '</div>'+
-      '<details class="notes" open><summary>All scopes (bid vs order)</summary>'+
+      '<details class="notes" open><summary>All scopes ('+BL.toLowerCase()+' vs '+L.toLowerCase()+')</summary>'+
         '<div class="tablewrap"><table>'+
-        '<thead><tr><th class="l">Scope</th><th class="l">Material</th><th>Bid $</th><th>Order $</th><th>Variance $</th><th>Var %</th></tr></thead><tbody>'+
-        rows.map(r =>
-          '<tr><td class="l">'+esc(r.scope)+'</td><td class="l" style="color:var(--text-dim)">'+esc(r.material)+'</td>'+
-          '<td>'+money(r.bid)+'</td>'+
-          '<td>'+(r.order==null?'<span style="color:var(--text-dim)">—</span>':money(r.order))+'</td>'+
-          '<td class="'+(r.varD==null?'':(r.varD>0?'pos':'neg'))+'">'+(r.varD==null?'':svar(r.varD))+'</td>'+
-          '<td class="'+(r.varD==null?'':(r.varD>0?'pos':'neg'))+'">'+(r.varP==null?'':(r.varP>0?'+':'')+(r.varP*100).toFixed(1)+'%')+'</td></tr>'
-        ).join('')+
-        '<tr class="total"><td class="l">Total</td><td></td><td>'+money(bidTotal)+'</td><td>'+money(ordTotal)+'</td>'+
-          '<td class="'+(vart<0?'neg':'pos')+'">'+svar(vart)+'</td><td class="'+(vart<0?'neg':'pos')+'">'+(vart/bidTotal*100).toFixed(1)+'%</td></tr>'+
+        '<thead><tr>'+head+'</tr></thead><tbody>'+body+totRow+
         '</tbody></table></div></details>';
   }
 
