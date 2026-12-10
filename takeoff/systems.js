@@ -259,8 +259,44 @@
         { partNumber: 'E2-0259', description: 'Foam Backer Tape (2/mullion top)',    rule: 'per_piece', positions: ['Vertical'],           param: 2, min: 0, unit: 'ea' },
       ],
     },
+
+    // ===== Clearwall SBI (Kawneer Clearwall, shear block, 7-1/2" depth, 1" infill) =====
+    // Added 2026-12-10 for P7 KGS EL-535/536 (Leo). Source: "kawneer clearwall sbi 7 12 system depth
+    // typical details.dxf" (parts list 1-17 + glazing callouts A-P) in Package #7 \4. PO\3. Takeoff\
+    // Kawneer CW takeoff. SBI uses the one 172009 tube for jambs, verticals and horizontals (the detail
+    // inserts B172009 at the jamb, the mullion and the horizontal); steel 162302/162303 sits in the
+    // vertical. 172017 perimeter trim is cut per piece like every other part (Leo 12-10, option B).
+    // Infill = DLO + 1-7/8". 172021 interface (4 edges of each DLO) goes in Panel Types, not here.
+    // Shear-block counts follow the 12-10 PO sheet (2 angles + 4 screws per head/sill piece, 2 blocks +
+    // 4 screws per horizontal, 4 shear-block-to-vertical screws per head/sill/horizontal piece).
+    'Clearwall SBI': {
+      parts: [
+        { partNumber: '172010', description: '5-1/4" Head/Sill Horizontal',      roles: ['Head', 'Sill'] },
+        { partNumber: '162020', description: '5-1/4" System Open Back Filler',   roles: ['Head', 'Sill'] },
+        { partNumber: '172017', description: 'SSI Perimeter Trim',               roles: ['Head', 'Sill', 'Jamb'] },
+        { partNumber: '172009', description: '5-1/4" Horizontal (SBI tube)',     roles: ['Jamb', 'Vertical', 'Horizontal'] },
+        { partNumber: '162302', description: 'Steel Reinforcing (large)',        roles: ['Vertical'], stockInches: 265 },
+        { partNumber: '162303', description: 'Steel Reinforcing (small)',        roles: ['Vertical'], stockInches: 265 },
+      ],
+      accessories: [
+        { partNumber: '027608', description: '3/4" x 1-1/2" x 1/8" Alum. Angle (shear block)', rule: 'per_piece', positions: ['Head', 'Sill'], param: 2, min: 0, unit: 'ea' },
+        { partNumber: '128267', description: '#12 x 1" AB PHTF (head/sill to shear block)',   rule: 'per_piece', positions: ['Head', 'Sill'], param: 4, min: 0, unit: 'ea' },
+        { partNumber: '809810', description: 'Shear Block @ Horizontal',                       rule: 'per_piece', positions: ['Horizontal'], param: 2, min: 0, unit: 'ea' },
+        { partNumber: '128284', description: '#12 x 1-1/2" AB FHST (horizontal to shear block)', rule: 'per_piece', positions: ['Horizontal'], param: 4, min: 0, unit: 'ea' },
+        { partNumber: '128396', description: '#12 x 7/16" B PHST (shear block to vertical)',   rule: 'per_piece', positions: ['Head', 'Sill', 'Horizontal'], param: 4, min: 0, unit: 'ea' },
+        { partNumber: '172213', description: 'Toggle Assembly',                                rule: 'per_spacing', positions: ['Head', 'Sill', 'Jamb', 'Vertical', 'Horizontal'], param: 9, min: 0, unit: 'ea' },
+        { partNumber: '127167', description: 'Interior Fixed Gasket (perimeter, 1x)',          rule: 'per_lf', positions: ['Head', 'Sill', 'Jamb'], param: 1, min: 0, unit: 'LF' },
+        { partNumber: '127167', description: 'Interior Fixed Gasket (intermediate, 2x)',       rule: 'per_lf', positions: ['Vertical', 'Horizontal'], param: 2, min: 0, unit: 'LF' },
+        { partNumber: '127095', description: 'Tape (perimeter, 1x)',                           rule: 'per_lf', positions: ['Head', 'Sill', 'Jamb'], param: 1, min: 0, unit: 'LF' },
+        { partNumber: '127095', description: 'Tape (intermediate, 2x)',                        rule: 'per_lf', positions: ['Vertical', 'Horizontal'], param: 2, min: 0, unit: 'LF' },
+        { partNumber: '127159', description: 'SSG Tape (perimeter trim)',                      rule: 'per_lf', positions: ['Head', 'Sill', 'Jamb'], param: 1, min: 0, unit: 'LF' },
+        { partNumber: '172210', description: 'SSI Glass Chair (2/panel)',                      rule: 'per_panel', positions: ['Glass', 'Metal Panel'], param: 2, min: 0, unit: 'ea' },
+        { partNumber: '127166', description: 'Setting Block (2/panel)',                        rule: 'per_panel', positions: ['Glass', 'Metal Panel'], param: 2, min: 0, unit: 'ea' },
+        { partNumber: '977104', description: '10-24 x 7/8" Interface Corner Screw (4/panel)',  rule: 'per_panel', positions: ['Glass', 'Metal Panel'], param: 4, min: 0, unit: 'ea' },
+      ],
+    },
   };
 
   // 系统显示/默认顺序(无 mark 洞口默认取第一个; '450' 是整数样式键会被 JS 排前, 故显式固定)
-  window.SYSTEM_ORDER = ['IR501T', '450', '1600 (10-1/2″)', '1600 (7-13/16″)', '750XT', '45TU'];
+  window.SYSTEM_ORDER = ['IR501T', '450', '1600 (10-1/2″)', '1600 (7-13/16″)', '750XT', '45TU', 'Clearwall SBI'];
 })();
