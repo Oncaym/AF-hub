@@ -6649,7 +6649,7 @@ function _injectHubButton() {
   if (['ac3', 'cp2', 'lex', 'p7'].indexOf(pid) >= 0 && !document.getElementById('materialBtn')) {
     const m = document.createElement('a');
     m.id = 'materialBtn'; m.className = 'btn'; m.href = '/material/?p=' + pid;
-    m.title = 'Material price & account for this project'; m.textContent = '📦 Material';
+    m.title = 'Material price & account for this project'; m.textContent = '💰 Material';
     a.insertAdjacentElement('afterend', m);
   }
   const st = document.createElement('style');
