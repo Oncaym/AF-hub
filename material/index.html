@@ -237,6 +237,11 @@
   let tab = null;      // project id
   let view = 'price';  // 'price' | 'material'
   try { const v = localStorage.getItem('af_material_view'); if (v === 'price' || v === 'material') view = v; } catch (e) {}
+  // Deep link from a tracker: /material/?p=ac3 (optional &v=price|material) wins over the last-used tab.
+  const QS = new URLSearchParams(location.search);
+  const qProj = (QS.get('p') || '').toLowerCase();
+  const qView = QS.get('v');
+  if (qView === 'price' || qView === 'material') view = qView;
 
   // ---- tabs: projects (left) × Price | Material (right) ------------------
   function mine() { return PROJECTS.filter(p => access[p.id]); }
@@ -446,7 +451,13 @@
       PROJECTS.forEach((p, i) => { access[p.id] = res[i]; if (res[i] && CATALOG[p.id]) subscribe(p.id); });
       let last = null; try { last = localStorage.getItem('af_material_proj'); } catch (e) {}
       const m = mine();
-      tab = (last && access[last]) ? last : (m[0] ? m[0].id : null);
+      tab = (qProj && access[qProj]) ? qProj : (last && access[last]) ? last : (m[0] ? m[0].id : null);
+      // Opened from a tracker: land on the view that has data for that project.
+      if (tab === qProj && !qView) {
+        if (view === 'material' && !CATALOG[tab] && PRICE[tab]) view = 'price';
+        else if (view === 'price' && !PRICE[tab] && CATALOG[tab]) view = 'material';
+      }
+      if (qProj && !access[qProj]) { $('note').hidden = false; $('note').textContent = 'You are not on the ' + qProj.toUpperCase() + ' team, so its material page is hidden. Showing your other projects.'; }
       render();
     });
   });

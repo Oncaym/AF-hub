@@ -6644,8 +6644,16 @@ function _injectHubButton() {
   a.id = 'hubBtn'; a.className = 'btn'; a.href = '/'; a.title = 'Back to the AF hub';
   a.textContent = '← Hub';
   anchor.parentNode.insertBefore(a, anchor.parentNode.firstChild);
+  // Entry to this project's Material page (price + material account). Only projects that page knows.
+  const pid = String((window.PROJECT || {}).hubId || '').toLowerCase();
+  if (['ac3', 'cp2', 'lex', 'p7'].indexOf(pid) >= 0 && !document.getElementById('materialBtn')) {
+    const m = document.createElement('a');
+    m.id = 'materialBtn'; m.className = 'btn'; m.href = '/material/?p=' + pid;
+    m.title = 'Material price & account for this project'; m.textContent = '📦 Material';
+    a.insertAdjacentElement('afterend', m);
+  }
   const st = document.createElement('style');
-  st.textContent = 'html.embed-mode #hubBtn{display:none!important}';
+  st.textContent = 'html.embed-mode #hubBtn,html.embed-mode #materialBtn{display:none!important}';
   document.head.appendChild(st);
 }
 
