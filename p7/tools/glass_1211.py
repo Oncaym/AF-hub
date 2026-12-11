@@ -6,7 +6,7 @@
             KB depth not dimensioned -> same depths as 167th (ASSUMED). Tag GL-1 per A-426.
      Keys: the old ...-GC1 stays lite 1 (keeps any progress); GC2..GC6 are new.
   2. GL-05 control-area railing runs at 167th St (not on the elevator elevations):
-     167-A-402 elev. 1 (SB unpaid section): runs 04 / 05 / 07 = 4 + 3 + 4 panels
+     167-A-402 elev. 1 (SB unpaid section): run 04 = 4 panels (05 / 07 are existing, grey)
      167-A-403 elev. 2 (NB platform):       runs 04 / 07 = 4 + 3 panels
      Panels 2'-5" o.c. (167-A-511). Glass size ESTIMATED 28" x 53" (A-511: 4'-10" rail,
      4" base). Two new sheets C167S / C167N in group CL167 (zone '167 Control Line').
@@ -25,9 +25,9 @@ CAN = {
 CL_FLOORS = [
     ('C167S', {'en': 'Control line · Southbound (A-402)', 'zh': '控制区栏板 · 南行 (A-402)'}, 30,
      (230, 170, 1930, 520), '167-A-402',
-     [('S04', [285.0, 350.5, 416.5, 482.0, 548.0], 332.0, 459.0),
-      ('S05', [840.0, 902.7, 965.3, 1028.0], 332.0, 459.0),
-      ('S07', [1425.0, 1489.5, 1554.0, 1618.5, 1683.0], 332.0, 459.0)]),
+     [('S04', [285.0, 350.5, 416.5, 482.0, 548.0], 332.0, 459.0)]),
+     # S05 (3) / S07 (4) on A-402 are drawn light grey = existing railing, and 167-A-116 shows
+     # them as existing -> not ours (Ethan 12-11). New SB railing = run 04 only (10'-3" by EL534).
     ('C167N', {'en': 'Control line · Northbound (A-403)', 'zh': '控制区栏板 · 北行 (A-403)'}, 31,
      (150, 720, 1950, 1110), '167-A-403',
      [('N04', [591.0, 656.5, 722.0, 788.0, 853.5], 931.0, 1057.0),
