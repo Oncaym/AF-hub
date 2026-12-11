@@ -12,7 +12,7 @@ def dimv(x,y0,y1,t,fs=4.2,side=1):
             + lab(x+side*2.5,(y0+y1)/2+1.5,t,fs,'start' if side>0 else 'end'))
 def lab(x,y,t,fs,anchor='middle'):
     w=len(t)*fs*0.5; x0={'middle':x-w/2,'start':x,'end':x-w}[anchor]
-    return f'<rect x="{x0-0.8}" y="{y-fs*0.85}" width="{w+1.6}" height="{fs*1.1}" fill="#fff" opacity=".9"/><text x="{x}" y="{y}" font-size="{fs}" fill="{R}" font-weight="650" text-anchor="{anchor}">{t}</text>'
+    return f'<rect x="{x0-0.8}" y="{y-fs*0.85}" width="{w+1.6}" height="{fs*1.1}" fill="#fff" opacity=".9"/><text x="{x}" y="{y}" font-size="{fs}" fill="{R}" font-weight="650" style="text-anchor:{anchor}">{t}</text>'
 def vline(x,y0,y1,dash='1.6 1'): return f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y1}" stroke="{R}" stroke-width=".5" stroke-dasharray="{dash}"/>'
 def hline(y,x0,x1,dash='1.6 1'): return f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{R}" stroke-width=".5" stroke-dasharray="{dash}"/>'
 def fig(key,title,sub,ann,w=None):
@@ -30,6 +30,34 @@ C=(hline(648.9,486,530)+hline(670.5,486,530)+hline(659.7,483,560,'4 1 1 1')+dimv
    +lab(560,646,'½" T stem in the joint',3.4,'start')+lab(560,676,'glass edge 0.60" from c/l',3.4,'start')
    +lab(548,624,'3-1/2" flange (2 × 1-1/2" + ½")',3.2,'start'))
 KGSFIG=fig('sbiPlan','Clearwall SBI — plan (jamb 4 · vertical 5)','Kawneer ADMD100EN p.10 · EC 97911-311',A)+fig('sbiSec','Clearwall SBI — section (head 1 · horizontal 2 · sill 3)','glass 13/16" monolithic lami (not by Kawneer)',B)
+
+DX=json.load(open('/home/claude/p7/dxf/dxfimgs.json'))
+def dfig(key,title,ann,cap=''):
+    x0,x1,y0,y1=DX[key]['ext']
+    return (f'<div class="card"><div class="mkh"><b>{title}</b><span>Kawneer Clearwall SBI 7-1/2" DXF</span></div>'
+            f'<svg viewBox="{x0} {-y1} {x1-x0} {y1-y0}" class="mk gdet"><image href="{DX[key]["img"]}" x="{x0}" y="{-y1}" width="{x1-x0}" height="{y1-y0}"/>{ann}</svg><div class="mkf">{cap}</div></div>')
+def L(x1,y1,x2,y2,dash='.08 .05',w=.022,c='#d7263d'): return f'<line x1="{x1}" y1="{-y1}" x2="{x2}" y2="{-y2}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{dash}"/>'
+def T(x,y,t,fs=.17,anchor='middle',c='#d7263d'):
+    w=len(t)*fs*.52; xx={'middle':x-w/2,'start':x,'end':x-w}[anchor]
+    return f'<rect x="{xx-.03}" y="{-y-fs*.85}" width="{w+.06}" height="{fs*1.1}" fill="#fff" opacity=".9"/><text x="{x}" y="{-y}" font-size="{fs}" fill="{c}" font-weight="650" style="text-anchor:{anchor}">{t}</text>'
+B_='#2f6fd6'
+def vset(xs,ya,yb,labels,ylab):
+    s=''
+    for (x,lab,c,dash) in xs: s+=L(x,ya,x,yb,dash,.024,c)
+    return s
+JAMB=(L(88.9797,4.7,88.9797,9.5,'none',.03,B_)+L(91.4797,4.7,91.4797,9.5,'none',.03,B_)+L(90.5422,4.7,90.5422,9.5)+L(90.2297,4.7,90.2297,9.5,'.25 .06 .05 .06',.018,'#555')
+      +T(88.93,9.0,'frame face',.15,'end',B_)+T(91.53,9.0,'DLO',.15,'start',B_)+T(90.6,8.75,'glass edge',.15,'start'))
+VERT=(L(99.9505,4.7,99.9505,9.5,'none',.03,B_)+L(102.4505,4.7,102.4505,9.5,'none',.03,B_)+L(100.888,4.7,100.888,9.5)+L(101.513,4.7,101.513,9.5)+L(101.2005,4.7,101.2005,9.5,'.25 .06 .05 .06',.018,'#555')
+      +T(99.9,9.0,'DLO',.15,'end',B_)+T(102.5,9.0,'DLO',.15,'start',B_)+T(101.2005,8.75,'c/l',.15))
+HEAD=(L(88.0,20.0972,92.7,20.0972,'none',.03,B_)+L(88.0,17.5972,92.7,17.5972,'none',.03,B_)+L(88.0,18.5347,92.7,18.5347)
+      +T(92.75,20.13,'frame face',.15,'end',B_)+T(92.75,17.40,'DLO',.15,'end',B_)+T(88.3,18.62,'glass edge',.15,'start'))
+HORZ=(L(98.8,17.6649,103.5,17.6649,'none',.03,B_)+L(98.8,20.1649,103.5,20.1649,'none',.03,B_)+L(98.8,18.6024,103.5,18.6024)+L(98.8,19.2274,103.5,19.2274)
+      +T(103.55,20.2,'DLO',.15,'end',B_)+T(103.55,17.47,'DLO',.15,'end',B_)+T(99.1,18.95,'glass edges · 5/8" joint',.14,'start'))
+SILL=(L(109.1,17.6596,113.8,17.6596,'none',.03,B_)+L(109.1,20.1596,113.8,20.1596,'none',.03,B_)+L(109.1,19.2221,113.8,19.2221)
+      +T(113.85,17.46,'frame face',.15,'end',B_)+T(113.85,20.22,'DLO',.15,'end',B_)+T(109.4,19.30,'glass edge',.15,'start'))
+KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass edge = DLO − 15/16" = frame face + 1-9/16" (2-1/2" frame)')+dfig('vert','Intermediate vertical (plan)',VERT,'15/16" + 5/8" + 15/16" = 2-1/2" sightline → glass 5/16" off c/l')+dfig('head','Head (section)',HEAD,'Glass edge = DLO + 15/16" = frame face − 1-9/16"')
+        +dfig('horz','Intermediate horizontal (section)',HORZ,'Same as vertical: 15/16" + 5/8" + 15/16"')+dfig('sill','Sill (section)',SILL,'Glass edge = DLO − 15/16" = frame face + 1-9/16"'))
+
 T7FIG=fig('tDet2','½" SSTL T-mullion at the glass joint','167-A-501 EL ENCLOSURE DETAIL 2',C)+fig('tCorner','Corner — glass to 4½" SSTL corner, ¼" sealant','167-A-502 PLAN DETAIL 1 (same 0.60" rule used, ±⅛")','')
 LEG_K=('<div class="legend"><span><span class="sw" style="background:#e8870e"></span>Head / sill 2-1/2"</span><span><span class="sw" style="background:#7b4fd6"></span>Jamb</span>'
        '<span><span class="sw" style="background:#2f6fd6"></span>Vertical</span><span><span class="sw" style="background:#13a36e"></span>Horizontal</span><span><span class="sw" style="border:1.5px dashed #d7263d"></span>Glass size (W × H, in)</span></div>')
@@ -37,7 +65,7 @@ LEG_T=('<div class="legend"><span><span class="sw" style="background:#2f6fd6"></
        '<span><span class="sw" style="border:1.5px dashed #d7263d"></span>Glass size (W × H, in)</span></div>')
 BTN='<button class="glxls xls2">⬇ Excel — glass sizes (KB + 167th)</button>'
 SEC_K=f'''<section class="ktab" id="k-kgl">
-  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer bite is added. <b>Perimeter</b> (head / sill / jamb): glass edge <b>1-9/16"</b> in from the frame outside face (2-1/2" frame + 5/16"). <b>Intermediate</b> vertical / horizontal: <b>5/8"</b> joint on the c/l → glass <b>5/16"</b> from c/l. Frame outside face = the A-drawing frame line (≈1" inside the opening each side, no shim taken off). Old list used DLO + 1".</div>
+  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer infill formula is applied. Kawneer Clearwall SBI 7-1/2" DXF: <b>INFILL SIZE = DLO + 1-7/8"</b> (15/16" past the DLO on every edge, 5/8" joint at mullions). DLO = between the 2-1/2" member faces, so the glass edge is <b>1-9/16"</b> in from the frame outside face at head / sill / jamb, and <b>5/16"</b> off the c/l at intermediate mullions. Frame outside face = the A-drawing frame line (≈1" inside the opening each side, no shim taken off). Old list used DLO + 1".</div>
   <div class="grid gd2">{KGSFIG}</div>
   <div class="card"><div class="mkh"><b>KB elevator glass — totals</b>{BTN}</div><div id="kgltb"></div></div>
   {LEG_K}<div class="glinfo" id="kglinfo"></div>
@@ -54,7 +82,7 @@ SEC_T=f'''<section class="tab" id="t-gl">
 '''
 CSS='''<style>
   svg.glv { max-height:none; } #kglv { grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); } #s7glv { grid-template-columns:repeat(auto-fill,minmax(560px,1fr)); }
-  .gd2 { grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); margin-bottom:14px; } svg.gdet { max-height:520px; cursor:grab; } svg.glv { cursor:grab; }
+  .gd2 { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); margin-bottom:14px; } svg.gdet { max-height:520px; cursor:grab; } svg.glv { cursor:grab; }
   svg .gt { fill:#b3132b; font-weight:650; text-anchor:middle; font-family:system-ui,sans-serif; } svg .gg { cursor:pointer; }
   svg .gg:hover rect:first-child, svg .gg.on rect:first-child { fill-opacity:.22; stroke-width:1.4; }
   .glinfo { position:sticky; top:var(--hh,150px); z-index:5; background:#fff7f8; border:1px solid #f1c6cd; border-radius:8px; padding:7px 11px; font-size:12px; margin:0 0 12px; }
