@@ -45,18 +45,18 @@ def vset(xs,ya,yb,labels,ylab):
     s=''
     for (x,lab,c,dash) in xs: s+=L(x,ya,x,yb,dash,.024,c)
     return s
-JAMB=(L(88.9797,4.7,88.9797,9.5,'none',.03,B_)+L(91.4797,4.7,91.4797,9.5,'none',.03,B_)+L(90.5422,4.7,90.5422,9.5)+L(90.2297,4.7,90.2297,9.5,'.25 .06 .05 .06',.018,'#555')
-      +T(88.93,9.0,'frame face',.15,'end',B_)+T(91.53,9.0,'DLO',.15,'start',B_)+T(90.6,8.75,'glass edge',.15,'start'))
+JAMB=(L(91.4797,4.7,91.4797,9.5,'none',.03,B_)+L(90.5422,4.7,90.5422,9.5)+L(90.2297,4.7,90.2297,9.5,'.25 .06 .05 .06',.018,'#555')
+      +T(91.53,9.0,'DLO',.15,'start',B_)+T(90.6,8.75,'glass edge',.15,'start'))
 VERT=(L(99.9505,4.7,99.9505,9.5,'none',.03,B_)+L(102.4505,4.7,102.4505,9.5,'none',.03,B_)+L(100.888,4.7,100.888,9.5)+L(101.513,4.7,101.513,9.5)+L(101.2005,4.7,101.2005,9.5,'.25 .06 .05 .06',.018,'#555')
       +T(99.9,9.0,'DLO',.15,'end',B_)+T(102.5,9.0,'DLO',.15,'start',B_)+T(101.2005,8.75,'c/l',.15))
-HEAD=(L(88.0,20.0972,92.7,20.0972,'none',.03,B_)+L(88.0,17.5972,92.7,17.5972,'none',.03,B_)+L(88.0,18.5347,92.7,18.5347)
-      +T(92.75,20.13,'frame face',.15,'end',B_)+T(92.75,17.40,'DLO',.15,'end',B_)+T(88.3,18.62,'glass edge',.15,'start'))
+HEAD=(L(88.0,17.5972,92.7,17.5972,'none',.03,B_)+L(88.0,18.5347,92.7,18.5347)
+      +T(92.75,17.40,'DLO',.15,'end',B_)+T(88.3,18.62,'glass edge',.15,'start'))
 HORZ=(L(98.8,17.6649,103.5,17.6649,'none',.03,B_)+L(98.8,20.1649,103.5,20.1649,'none',.03,B_)+L(98.8,18.6024,103.5,18.6024)+L(98.8,19.2274,103.5,19.2274)
       +T(103.55,20.2,'DLO',.15,'end',B_)+T(103.55,17.47,'DLO',.15,'end',B_)+T(99.1,18.95,'glass edges · 5/8" joint',.14,'start'))
-SILL=(L(109.1,17.6596,113.8,17.6596,'none',.03,B_)+L(109.1,20.1596,113.8,20.1596,'none',.03,B_)+L(109.1,19.2221,113.8,19.2221)
-      +T(113.85,17.46,'frame face',.15,'end',B_)+T(113.85,20.22,'DLO',.15,'end',B_)+T(109.4,19.30,'glass edge',.15,'start'))
-KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"')+dfig('vert','Intermediate vertical (plan)',VERT,'Glass edge = DLO + 15/16" each side (into the mullion); 15/16 + 5/8 + 15/16 = 2-1/2" → glass 5/16" off c/l')+dfig('head','Head (section)',HEAD,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"')
-        +dfig('horz','Intermediate horizontal (section)',HORZ,'Same as vertical: 15/16" + 5/8" + 15/16"')+dfig('sill','Sill (section)',SILL,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"'))
+SILL=(L(109.1,20.1596,113.8,20.1596,'none',.03,B_)+L(109.1,19.2221,113.8,19.2221)
+      +T(113.85,20.22,'DLO',.15,'end',B_)+T(109.4,19.30,'glass edge',.15,'start'))
+KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass = DLO + 15/16" at the jamb (into the frame)')+dfig('vert','Intermediate vertical (plan)',VERT,'Glass = DLO + 15/16" each side of the mullion (5/8" joint)')+dfig('head','Head (section)',HEAD,'Glass = DLO + 15/16" at the head (into the frame)')
+        +dfig('horz','Intermediate horizontal (section)',HORZ,'Glass = DLO + 15/16" each side of the horizontal (5/8" joint)')+dfig('sill','Sill (section)',SILL,'Glass = DLO + 15/16" at the sill (into the frame)'))
 
 T7FIG=fig('tDet2','½" SSTL T-mullion at the glass joint','167-A-501 EL ENCLOSURE DETAIL 2',C)+fig('tCorner','Corner — glass to 4½" SSTL corner, ¼" sealant','167-A-502 PLAN DETAIL 1 (same 0.50" rule used, ±⅛")','')
 LEG_K=('<div class="legend"><span><span class="sw" style="background:#e8870e"></span>Head / sill 2-1/2"</span><span><span class="sw" style="background:#7b4fd6"></span>Jamb</span>'
@@ -65,7 +65,7 @@ LEG_T=('<div class="legend"><span><span class="sw" style="background:#2f6fd6"></
        '<span><span class="sw" style="border:1.5px dashed #d7263d"></span>Glass size (W × H, in)</span></div>')
 BTN='<button class="glxls xls2">⬇ Excel — glass sizes (KB + 167th)</button>'
 SEC_K=f'''<section class="ktab" id="k-kgl">
-  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer infill formula is applied. Kawneer Clearwall SBI 7-1/2" DXF: <b>INFILL SIZE = DLO + 1-7/8"</b> (15/16" past the DLO on every edge, 5/8" joint at mullions). DLO = between the 2-1/2" member faces, so the glass edge is <b>1-9/16"</b> in from the frame outside face at head / sill / jamb, and <b>5/16"</b> off the c/l at intermediate mullions. Frame outside face = the A-drawing frame line (≈1" inside the opening each side, no shim taken off). Lites in one frame row are made equal width (same as we draw them). Old list used DLO + 1".</div>
+  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer infill formula is applied. Kawneer Clearwall SBI 7-1/2" DXF: <b>INFILL SIZE = DLO + 1-7/8"</b> (15/16" past the DLO on every edge, 5/8" joint at mullions). DLO = clear opening between the 2-1/2" members; each glass edge = DLO + 15/16" (into the frame) at head / sill / jamb and at every mullion. Lites in one frame row are made equal width (same as we draw them). Old list used DLO + 1".</div>
   <div class="grid gd2">{KGSFIG}</div>
   <div class="card"><div class="mkh"><b>KB elevator glass — totals</b>{BTN}</div><div id="kgltb"></div></div>
   {LEG_K}<div class="glinfo" id="kglinfo"></div>
