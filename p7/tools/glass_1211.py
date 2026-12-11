@@ -3,7 +3,7 @@
      167th: 167-A-505 canopy plan, 9'-1 1/2" wide, 6 EQ lites, 5'-0" deep at centre,
             ~4'-2" at the ends -> lite depths 56/59/60/60/59/56 in (rect. glass size).
      KB:    KGS-A-426 front elevation, 8'-8" + 2 x 6 9/16" = ~117" wide, 6 lites (5 fins);
-            KB depth not dimensioned -> same depths as 167th (ASSUMED). Tag GL-1 per A-426.
+            KB depth not dimensioned -> same depths as 167th (ASSUMED). Tag GL-3 per spec 08 81 00 (Ethan 12-11; A-426 says GL-1).
      Keys: the old ...-GC1 stays lite 1 (keeps any progress); GC2..GC6 are new.
   2. GL-05 control-area railing runs at 167th St (not on the elevator elevations):
      167-A-402 elev. 1 (SB unpaid section): run 04 = 4 panels (05 / 07 are existing, grey)
@@ -16,8 +16,8 @@ import fitz
 CAN = {
     '167': dict(width=109.5, depths=[56, 59, 60, 60, 59, 56], sub='GL-03',
                 src="167-A-505 canopy plan: 9'-1 1/2\" wide, 6 EQ lites, 5'-0\" deep at centre"),
-    'KB': dict(width=117.1, depths=[56, 59, 60, 60, 59, 56], sub='GL-1',
-               src="KGS-A-426: ~9'-9\" wide (8'-8\" + 2 x 6 9/16\"), 6 lites; depth assumed = 167th"),
+    'KB': dict(width=117.1, depths=[56, 59, 60, 60, 59, 56], sub='GL-3',
+               src="KGS-A-426: ~9'-9\" wide (8'-8\" + 2 x 6 9/16\"), 6 lites; depth assumed = 167th; GL-3 per spec 08 81 00 (Ethan 12-11, A-426 says GL-1)"),
 }
 
 # control line: (floor key, name, page, clip (pt), sheet, runs)
