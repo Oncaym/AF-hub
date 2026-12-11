@@ -1,10 +1,10 @@
 """167th St T-mullion glass sizes from the A-drawing member lines (167-A-201/202, A-415/416; 3/4"=1'-0").
 167-A-501 det 2 / A-502 det 7 (vector, 3"=1'-0"): 1/2" SSTL T stem runs through the glass joint flush with the
-glass face; 1/4" black sealant each side -> glass edge = stem c/l +/- 0.60" (joint 1-3/16").
+glass face; 1/4" black sealant each side -> glass edge = stem c/l +/- 0.50" (joint 1").
 Elevations draw the stem as a double line 2.25 pt (=1/2") apart -> c/l = mid of the pair."""
 import pymupdf, json, os
 P=54.0/12   # pt per inch
-E=0.60      # glass edge from member c/l (in)
+E=0.50      # glass edge from stem c/l (in): 1/2" stem + 1/4" sealant (Ethan 12-11)
 PAGE={'533N':24,'534N':24,'533E':25,'533W':25,'533S':25,'534E':25,'534W':25,'534S':25,'533P':44,'534P':43}
 def lines(page):
     H=[];V=[]
@@ -50,7 +50,7 @@ def calc(doc,data):
         ey0,k2=edge(y0,x0,x1,H,+1); ey1,k3=edge(y1,x0,x1,H,-1)
         out.append(dict(id=u['key'],sub=u['sub'],floor=g['f'],page=pg,dlo=[round(v,2) for v in (x0,y0,x1,y1)],
              glass_pt=[round(v,2) for v in (ex0,ey0,ex1,ey1)],kinds=k0+k1+k2+k3,
-             dlo_w=u['w'],dlo_h=u['h'],w=round((ex1-ex0)/P,3),h=round((ey1-ey0)/P,3)))
+             dlo_w=round((x1-x0)/P,1),dlo_h=round((y1-y0)/P,1),w=round((ex1-ex0)/P,3),h=round((ey1-ey0)/P,3)))
     return out
 if __name__=='__main__':
     doc=pymupdf.open(os.environ.get('P7_S167_PDF','S167.pdf'))

@@ -49,7 +49,7 @@ function renderKgs(){
       <svg viewBox="${cx} ${y0} ${cw} ${y1-y0}" class="mk kel glv"><image href="${E.img}" x="${cx}" y="${cy}" width="${cw}" height="${ch}" opacity=".5"/>${kgsMembers(L)}${glassRects(L,4.6,.55)}</svg></div>`; }).join('');
 }
 /* ---------------- 167th · 1/2" SSTL T-mullion ---------------- */
-const TP=4.5, TE=0.60; // pt per inch at 3/4"=1'-0"; glass edge from stem c/l
+const TP=4.5, TE=0.50; // pt per inch at 3/4"=1'-0"; glass edge from stem c/l
 function tMembers(list){
   const M=new Map(); const add=(v,c,a,b)=>{ const k=v+c.toFixed(1)+'|'+a.toFixed(0)+'|'+b.toFixed(0); if(!M.has(k)) M.set(k,[v,c,a,b]); };
   list.forEach(p=>{ const [x0,y0,x1,y1]=p.g; add('v',x0-TE*TP,y0,y1); add('v',x1+TE*TP,y0,y1); add('h',y0-TE*TP,x0,x1); add('h',y1+TE*TP,x0,x1); });
@@ -89,7 +89,7 @@ function exportGlass(){
   const X=window.XLSX_STYLE, t=v=>({v,s:X.TEXT_L}), n=v=>({v,s:Number.isInteger(v)?X.INT:X.NUM2}), h=v=>({v,s:X.HEAD});
   const R=rows('kgs').concat(rows('s167'));
   const pcs=[[{v:'P7 elevator glass — glass size = frame drawn on A-drawing + system bite (pre-shop-drawing, for pricing)',s:X.BANNER}],
-    [{v:'KB Clearwall SBI: perimeter glass edge 1-9/16" in from frame face, intermediate 5/8" joint (5/16" from c/l). 167th 1/2" SSTL T: glass edge 0.60" from stem c/l. Canopies / GL-5 control line not included here.',s:X.NOTE}],[],
+    [{v:'KB Clearwall SBI: perimeter glass edge 1-9/16" in from frame face, intermediate 5/8" joint (5/16" from c/l). 167th 1/2" SSTL T: glass edge 0.50" from stem c/l. Canopies / GL-5 control line not included here.',s:X.NOTE}],[],
     ['Station','Piece','Elevation','Type','Glass W (in)','Glass H (in)','W','H','Glass sf','DLO W drawn','DLO H drawn','Prev. W (DLO+1")','Prev. H'].map(h)]
     .concat(R.map(r=>[t(r.stn),t(r.id),t(r.el),t(r.sub),n(r.w),n(r.h),t(fr(r.w)+'"'),t(fr(r.h)+'"'),n(+r.sf.toFixed(2)),n(r.dw),n(r.dh),n(r.pw),n(r.ph)]));
   const S={}; R.forEach(r=>{ const w=Math.ceil(r.w*8-1e-6)/8, hh=Math.ceil(r.h*8-1e-6)/8, k=[r.stn,r.sub,w,hh].join('|'); (S[k]=S[k]||{stn:r.stn,sub:r.sub,w,h:hh,q:0}).q++; });
@@ -104,7 +104,7 @@ function info(el,which){
   document.addEventListener('click',e=>{ const g=e.target.closest('.gg'); if(!g||!el.offsetParent) return;
     const p=G[which].find(q=>q.id===g.dataset.id); if(!p) return;
     $$('.gg.on').forEach(x=>x.classList.remove('on')); g.classList.add('on');
-    const ed= which==='kgs' ? ' · edges L/R/T/B: '+p.k.split('').map(c=>c==='P'?'perimeter (+1-9/16" from frame face)':'intermediate (5/16" from c/l)').join(' / ') : ' · every edge 0.60" from T-stem c/l';
+    const ed= which==='kgs' ? ' · edges L/R/T/B: '+p.k.split('').map(c=>c==='P'?'perimeter (+1-9/16" from frame face)':'intermediate (5/16" from c/l)').join(' / ') : ' · every edge 0.50" from T-stem c/l';
     el.innerHTML=`<b>${p.id}</b> · ${p.sub} · <b>glass ${fr(p.w)}" × ${fr(p.h)}"</b> = ${sf(p.w,p.h).toFixed(2)} sf · drawn DLO ${p.dw}" × ${p.dh}" (prev. est. ${fr(prev(p.dw))} × ${fr(prev(p.dh))})${ed}`; });
 }
 function go(){

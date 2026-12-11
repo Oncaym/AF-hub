@@ -1,4 +1,3 @@
-"""Draw the glass-size frame markup on the A-drawings (KB Clearwall SBI + 167th T-mullion) from kb_cw.json / s167_t.json."""
 import pymupdf, json, os
 from fractions import Fraction
 def fr(x):
@@ -65,7 +64,7 @@ for pno in (24,25,43,44):
     for g in G:
         x0,y0,x1,y1=g['glass_pt']
         for side,v,sg in (('x0',x0,-1),('x1',x1,1),('y0',y0,-1),('y1',y1,1)):
-            cl=v+sg*0.6*P
+            cl=v+sg*0.5*P
             if side in('x0','x1'): mem.add((round(cl-1.75*P,1),round(y0,1),round(cl+1.75*P,1),round(y1,1),'v',round(cl,1)))
             else: mem.add((round(x0,1),round(cl-1.75*P,1),round(x1,1),round(cl+1.75*P,1),'h',round(cl,1)))
     for m in mem: sh.draw_rect(pymupdf.Rect(*m[:4]))
@@ -83,7 +82,7 @@ for pno in (24,25,43,44):
         label(pg,g['glass_pt'],f"{fr(g['w'])} x {fr(g['h'])}",6.5)
         r=pymupdf.Rect(*g['glass_pt']); pg.insert_text((r.x0+2,r.y0+6),g['id'],fontsize=4.2,color=(0.35,0.35,0.35),fontname='helv')
     legend(pg,[f'AF MARKUP 12/11/26 - {names[pno]}: 1/2" SSTL T-mullion drawn on A-drawing, red dashed = GLASS SIZE (W x H, in)',
-               '167-A-501 det 2 / 167-A-502 det 7: 1/2" T stem through the glass joint + 1/4" black sealant each side -> glass edge 0.60" from stem c/l (1-3/16" joint).',
+               '167-A-501 det 2 / 167-A-502 det 7: 1/2" T stem through the glass joint + 1/4" black sealant each side -> glass edge 0.50" from stem c/l (1" joint).',
                'Light blue = 3-1/2" T flange behind glass (structural silicone), dark blue = 1/2" stem. Same rule at corners (4-1/2" SSTL corner, 1/4" sealant), head and sill.',
                'Pre-shop-drawing estimate for pricing only - verify with shop drawings / field dims.'])
 out.save(os.environ.get('P7_MARKUP','P7_Glass_Size_Markup.pdf'),garbage=3,deflate=True)

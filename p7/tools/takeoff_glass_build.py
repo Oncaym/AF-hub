@@ -26,8 +26,8 @@ B=(hline(96.37,342,425)+hline(124.5,350,385)+dimv(350,96.37,124.5,'1-9/16"',4.2,
    +hline(218.12,342,425,'4 1 1 1')+hline(212.5,350,385)+hline(223.75,350,385)+dimv(350,212.5,223.75,'5/8"',4.2,-1)+lab(395,228.5,'c/l ± 5/16"',3.8,'start')
    +hline(337.5,350,385)+hline(365.62,342,425)+dimv(350,337.5,365.62,'1-9/16"',4.2,-1)
    +lab(400,110,'HEAD (1)',4.2,'start')+lab(400,205,'HORIZ. (2)',4.2,'start')+lab(400,355,'SILL (3)',4.2,'start'))
-C=(hline(648.9,486,530)+hline(670.5,486,530)+hline(659.7,483,560,'4 1 1 1')+dimv(489,648.9,670.5,'1-3/16"',3.6,-1)
-   +lab(560,646,'½" T stem in the joint',3.4,'start')+lab(560,676,'glass edge 0.60" from c/l',3.4,'start')
+C=(hline(650.7,486,530)+hline(668.7,486,530)+hline(659.7,483,560,'4 1 1 1')+dimv(489,650.7,668.7,'1"',3.6,-1)
+   +lab(560,646,'½" T stem in the joint',3.4,'start')+lab(560,676,'glass edge 0.50" from c/l',3.4,'start')
    +lab(548,624,'3-1/2" flange (2 × 1-1/2" + ½")',3.2,'start'))
 KGSFIG=fig('sbiPlan','Clearwall SBI — plan (jamb 4 · vertical 5)','Kawneer ADMD100EN p.10 · EC 97911-311',A)+fig('sbiSec','Clearwall SBI — section (head 1 · horizontal 2 · sill 3)','glass 13/16" monolithic lami (not by Kawneer)',B)
 
@@ -58,14 +58,14 @@ SILL=(L(109.1,17.6596,113.8,17.6596,'none',.03,B_)+L(109.1,20.1596,113.8,20.1596
 KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass edge = DLO − 15/16" = frame face + 1-9/16" (2-1/2" frame)')+dfig('vert','Intermediate vertical (plan)',VERT,'15/16" + 5/8" + 15/16" = 2-1/2" sightline → glass 5/16" off c/l')+dfig('head','Head (section)',HEAD,'Glass edge = DLO + 15/16" = frame face − 1-9/16"')
         +dfig('horz','Intermediate horizontal (section)',HORZ,'Same as vertical: 15/16" + 5/8" + 15/16"')+dfig('sill','Sill (section)',SILL,'Glass edge = DLO − 15/16" = frame face + 1-9/16"'))
 
-T7FIG=fig('tDet2','½" SSTL T-mullion at the glass joint','167-A-501 EL ENCLOSURE DETAIL 2',C)+fig('tCorner','Corner — glass to 4½" SSTL corner, ¼" sealant','167-A-502 PLAN DETAIL 1 (same 0.60" rule used, ±⅛")','')
+T7FIG=fig('tDet2','½" SSTL T-mullion at the glass joint','167-A-501 EL ENCLOSURE DETAIL 2',C)+fig('tCorner','Corner — glass to 4½" SSTL corner, ¼" sealant','167-A-502 PLAN DETAIL 1 (same 0.50" rule used, ±⅛")','')
 LEG_K=('<div class="legend"><span><span class="sw" style="background:#e8870e"></span>Head / sill 2-1/2"</span><span><span class="sw" style="background:#7b4fd6"></span>Jamb</span>'
        '<span><span class="sw" style="background:#2f6fd6"></span>Vertical</span><span><span class="sw" style="background:#13a36e"></span>Horizontal</span><span><span class="sw" style="border:1.5px dashed #d7263d"></span>Glass size (W × H, in)</span></div>')
 LEG_T=('<div class="legend"><span><span class="sw" style="background:#2f6fd6"></span>½" T stem (seen in the joint)</span><span><span class="sw" style="background:#2f6fd6;opacity:.25"></span>3½" flange behind glass</span>'
        '<span><span class="sw" style="border:1.5px dashed #d7263d"></span>Glass size (W × H, in)</span></div>')
 BTN='<button class="glxls xls2">⬇ Excel — glass sizes (KB + 167th)</button>'
 SEC_K=f'''<section class="ktab" id="k-kgl">
-  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer infill formula is applied. Kawneer Clearwall SBI 7-1/2" DXF: <b>INFILL SIZE = DLO + 1-7/8"</b> (15/16" past the DLO on every edge, 5/8" joint at mullions). DLO = between the 2-1/2" member faces, so the glass edge is <b>1-9/16"</b> in from the frame outside face at head / sill / jamb, and <b>5/16"</b> off the c/l at intermediate mullions. Frame outside face = the A-drawing frame line (≈1" inside the opening each side, no shim taken off). Old list used DLO + 1".</div>
+  <div class="note">Glass size for pricing, before shop drawings: the Clearwall SBI frame is drawn on KGS-A-421 / A-424 and the Kawneer infill formula is applied. Kawneer Clearwall SBI 7-1/2" DXF: <b>INFILL SIZE = DLO + 1-7/8"</b> (15/16" past the DLO on every edge, 5/8" joint at mullions). DLO = between the 2-1/2" member faces, so the glass edge is <b>1-9/16"</b> in from the frame outside face at head / sill / jamb, and <b>5/16"</b> off the c/l at intermediate mullions. Frame outside face = the A-drawing frame line (≈1" inside the opening each side, no shim taken off). Lites in one frame row are made equal width (same as we draw them). Old list used DLO + 1".</div>
   <div class="grid gd2">{KGSFIG}</div>
   <div class="card"><div class="mkh"><b>KB elevator glass — totals</b>{BTN}</div><div id="kgltb"></div></div>
   {LEG_K}<div class="glinfo" id="kglinfo"></div>
@@ -73,7 +73,7 @@ SEC_K=f'''<section class="ktab" id="k-kgl">
 </section>
 '''
 SEC_T=f'''<section class="tab" id="t-gl">
-  <div class="note">Glass size for pricing, before shop drawings: the ½" SSTL T-mullions are drawn on 167-A-201 / A-202 / A-415 / A-416 (the elevations show the stem as a ½" double line) and the joint from 167-A-501 det 2 / A-502 det 7 is applied: ½" stem + ¼" black sealant each side → <b>glass edge 0.60" from the stem c/l</b> (1-3/16" joint), same at head, sill and the 4½" corner. GL-05 side lites beside the platform elevators are not ours (12-11). Old list used DLO + 1".</div>
+  <div class="note">Glass size for pricing, before shop drawings: the ½" SSTL T-mullions are drawn on 167-A-201 / A-202 / A-415 / A-416 (the elevations show the stem as a ½" double line) and the joint from 167-A-501 det 2 / A-502 det 7 is applied: ½" stem + ¼" black sealant each side → <b>glass edge 0.50" from the stem c/l</b> (1" joint), same at head, sill and the 4½" corner. Lites in a row equal width, or mirror-symmetric where the design differs (front: narrow / wide / wide / narrow). GL-05 side lites beside the platform elevators are not ours (12-11). Old list used DLO + 1".</div>
   <div class="grid gd2">{T7FIG}</div>
   <div class="card"><div class="mkh"><b>167th elevator glass — totals</b>{BTN}</div><div id="s7gltb"></div></div>
   {LEG_T}<div class="glinfo" id="s7glinfo"></div>
