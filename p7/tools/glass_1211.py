@@ -69,3 +69,37 @@ def control_line(PIECES, add_floor, S7, norm, R):
                                    frame=f'CL{rid}', geo=[dict(f=fk, **norm(cl, R(xs[i] + 2, yt, xs[i + 1] - 2, yb)))],
                                    note=f'GL-05 · control-line railing run {rid} panel {i + 1} · est. {CL_W}" x {CL_H}" · {sf} sf · {sheet}, panels 2\'-5" o.c. (167-A-511)'))
     return PIECES
+
+
+# ---- 12-11 (Ethan): "那两块不用算" -> the GL-05 lites beside the elevators on the platform
+# (167-A-415 / A-416, 534P-3-G1 / 533P-3-G1) are not ours. Their frame outline goes too.
+DROP = {'533P-3-G1', '534P-3-G1', '533P-3', '534P-3'}
+def drop_side_lites(PIECES):
+    PIECES[:] = [u for u in PIECES if u['key'] not in DROP]
+
+
+# ---- 12-11 (Ethan): glass size = frame drawn on the A-drawing + system bite (for pricing,
+# before shop drawings). Sizes come from glass_cw.py (KB, Kawneer Clearwall SBI) -> kb_cw.json
+# and glass_t167.py (167th, 1/2" SSTL T-mullion) -> s167_t.json; markup.py draws both on the
+# sheets (P7_Glass_Size_Markup_121126.pdf). w / h / sf of each elevator lite = GLASS size.
+import json as _json, os as _os
+from fractions import Fraction as _F
+def _fr(x):
+    n = round(x * 16); w, r = divmod(n, 16)
+    if r == 0: return f'{w}"'
+    f = _F(r, 16); return f'{w}-{f.numerator}/{f.denominator}"'
+def apply_glass_sizes(PIECES):
+    here = _os.path.dirname(_os.path.abspath(__file__)); G = {}
+    for fn, sysn in (('kb_cw.json', 'Clearwall SBI'), ('s167_t.json', 'SSTL T-mullion')):
+        p = _os.path.join(here, fn)
+        if _os.path.exists(p):
+            for g in _json.load(open(p)): G[g['id']] = (g, sysn)
+    n = 0
+    for u in PIECES:
+        if u['kind'] != 'glass' or u['key'] not in G: continue
+        g, sysn = G[u['key']]
+        W = round(g['w'] * 16) / 16; H = round(g['h'] * 16) / 16
+        u['w'] = round(W, 2); u['h'] = round(H, 2); u['sf'] = round(W * H / 144, 1)
+        u['note'] = f"{u.get('sub') or 'Glass'} · glass {_fr(W)} x {_fr(H)} ({sysn}, calc. from frame) · {u['sf']} sf"
+        n += 1
+    print('glass sizes applied', n)

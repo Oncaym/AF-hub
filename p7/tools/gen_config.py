@@ -162,6 +162,19 @@ return {{
         let added = 0;
         SUBMITTALS.forEach(x => {{ if (have.has(num(x.number))) return; s.submittals.push(JSON.parse(JSON.stringify(x))); added++; }});
         return added + ' submittals added';
+      }} }},
+    /* 12-11 (Ethan): GL-05 lites beside the elevators on the 167th platform are not ours.
+       Dropped from SEED; this removes them from saved state unless someone already recorded progress. */
+    {{ id: 'p7-drop-gl5-side-lites', note: '533P-3 / 534P-3 (GL-05 side lite + frame) removed',
+      apply(s) {{
+        const KEYS = ['533P-3-G1', '534P-3-G1', '533P-3', '534P-3'];
+        const units = s.units || [];
+        const busy = u => u.stage || u.issue || (u.status && u.status !== 'pending');
+        const keep = units.filter(u => KEYS.indexOf(u.key) !== -1 && busy(u)).map(u => u.key);
+        const before = units.length;
+        s.units = units.filter(u => KEYS.indexOf(u.key) === -1 || keep.indexOf(u.key) !== -1);
+        if (s.positions) KEYS.forEach(k => {{ if (keep.indexOf(k) === -1) delete s.positions[k]; }});
+        return 'removed ' + (before - s.units.length) + (keep.length ? ', kept (has progress): ' + keep.join(', ') : '');
       }} }}
   ],
 

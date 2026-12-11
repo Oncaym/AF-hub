@@ -349,6 +349,8 @@ for v in WSA.values():
 import glass_1211
 PIECES[:]=glass_1211.split_canopies(PIECES)
 glass_1211.control_line(PIECES,add_floor,S7,norm,R)
+glass_1211.drop_side_lites(PIECES)
+glass_1211.apply_glass_sizes(PIECES)
 json.dump(dict(floors=FLOORS,pieces=PIECES,hot=HOT,plans=PLAN,ws=WSA),open(f'{OUT}/p7data.json','w'),ensure_ascii=False)
 import collections
 print(len(FLOORS),'floors',len(PIECES),'pieces')
