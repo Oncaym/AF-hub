@@ -345,6 +345,10 @@ WSA={'P139':dict(src='KGS-A-402',rows=[
 for v in WSA.values():
     for r in v['rows']: r['sf']=round(r['w_ft']*r['h_ft'],1)
     v['sf']=round(sum(r['sf'] for r in v['rows']),1)
+# 12-11 (Ethan): glass canopies -> 6 lites each; 167th control-line GL-05 runs on 167-A-402 / A-403
+import glass_1211
+PIECES[:]=glass_1211.split_canopies(PIECES)
+glass_1211.control_line(PIECES,add_floor,S7,norm,R)
 json.dump(dict(floors=FLOORS,pieces=PIECES,hot=HOT,plans=PLAN,ws=WSA),open(f'{OUT}/p7data.json','w'),ensure_ascii=False)
 import collections
 print(len(FLOORS),'floors',len(PIECES),'pieces')

@@ -11,9 +11,10 @@ def short(k):
             'R533':{'en':'EL-533 roof','zh':'EL-533 屋面'},'R534':{'en':'EL-534 roof','zh':'EL-534 屋面'},
             'KBKEY':{'en':'Key plan','zh':'总平面'},'167KEY':{'en':'Key plan','zh':'总平面'},
             'P134':{'en':'Plan · Mezzanine','zh':'平面 · 夹层'},'P139':{'en':'Plan · Control Area','zh':'平面 · 控制区'},
-            'P135':{'en':'Plan · Mezzanine','zh':'平面 · 夹层'},'P140':{'en':'Plan · Control Area','zh':'平面 · 控制区'}}[k]
+            'P135':{'en':'Plan · Mezzanine','zh':'平面 · 夹层'},'P140':{'en':'Plan · Control Area','zh':'平面 · 控制区'},
+            'C167S':{'en':'Southbound','zh':'南行'},'C167N':{'en':'Northbound','zh':'北行'}}[k]
 ORDER=['KBKEY','535E','535S','535W','535N','P135','P140','536E','536S','536W','536N','P134','P139','KBRE','KBRW',
-       '167KEY','533N','533E','533W','533S','533P','534N','534E','534W','534S','534P','R533','R534']
+       '167KEY','533N','533E','533W','533S','533P','534N','534E','534W','534S','534P','C167S','C167N','R533','R534']
 assert set(ORDER)==set(F), set(F)^set(ORDER)
 for k in F:
     for x in ('img','imgDark'):
@@ -31,6 +32,7 @@ nav={'stations':[
   {'id':'S167','key':'167KEY','name':'167th St','groups':[
      {'id':'EL533','name':{'en':'EL-533','zh':'EL-533'},'zones':['EL-533'],'floors':['533N','533E','533W','533S','533P']},
      {'id':'EL534','name':{'en':'EL-534','zh':'EL-534'},'zones':['EL-534'],'floors':['534N','534E','534W','534S','534P']},
+     {'id':'CL167','name':{'en':'Control line (GL-5)','zh':'控制区栏板 (GL-5)'},'zones':['167 Control Line'],'floors':['C167S','C167N']},
      {'id':'R167','name':{'en':'Roofs','zh':'屋面'},'zones':['167 Roofs'],'floors':['R533','R534']}]}]}
 geo={}; seeds=[]
 KEEP=['key','id','type','kind','zone','level','status','date','louver','sub','sf','lf','w','h','panelsTotal','frame','note']
