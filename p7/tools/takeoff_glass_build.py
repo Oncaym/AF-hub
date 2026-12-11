@@ -55,8 +55,8 @@ HORZ=(L(98.8,17.6649,103.5,17.6649,'none',.03,B_)+L(98.8,20.1649,103.5,20.1649,'
       +T(103.55,20.2,'DLO',.15,'end',B_)+T(103.55,17.47,'DLO',.15,'end',B_)+T(99.1,18.95,'glass edges · 5/8" joint',.14,'start'))
 SILL=(L(109.1,17.6596,113.8,17.6596,'none',.03,B_)+L(109.1,20.1596,113.8,20.1596,'none',.03,B_)+L(109.1,19.2221,113.8,19.2221)
       +T(113.85,17.46,'frame face',.15,'end',B_)+T(113.85,20.22,'DLO',.15,'end',B_)+T(109.4,19.30,'glass edge',.15,'start'))
-KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass edge = DLO − 15/16" = frame face + 1-9/16" (2-1/2" frame)')+dfig('vert','Intermediate vertical (plan)',VERT,'15/16" + 5/8" + 15/16" = 2-1/2" sightline → glass 5/16" off c/l')+dfig('head','Head (section)',HEAD,'Glass edge = DLO + 15/16" = frame face − 1-9/16"')
-        +dfig('horz','Intermediate horizontal (section)',HORZ,'Same as vertical: 15/16" + 5/8" + 15/16"')+dfig('sill','Sill (section)',SILL,'Glass edge = DLO − 15/16" = frame face + 1-9/16"'))
+KGSFIG=(dfig('jamb','Jamb (plan)',JAMB,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"')+dfig('vert','Intermediate vertical (plan)',VERT,'Glass edge = DLO + 15/16" each side (into the mullion); 15/16 + 5/8 + 15/16 = 2-1/2" → glass 5/16" off c/l')+dfig('head','Head (section)',HEAD,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"')
+        +dfig('horz','Intermediate horizontal (section)',HORZ,'Same as vertical: 15/16" + 5/8" + 15/16"')+dfig('sill','Sill (section)',SILL,'Glass edge = DLO + 15/16" (into the frame) = frame face + 1-9/16"'))
 
 T7FIG=fig('tDet2','½" SSTL T-mullion at the glass joint','167-A-501 EL ENCLOSURE DETAIL 2',C)+fig('tCorner','Corner — glass to 4½" SSTL corner, ¼" sealant','167-A-502 PLAN DETAIL 1 (same 0.50" rule used, ±⅛")','')
 LEG_K=('<div class="legend"><span><span class="sw" style="background:#e8870e"></span>Head / sill 2-1/2"</span><span><span class="sw" style="background:#7b4fd6"></span>Jamb</span>'
