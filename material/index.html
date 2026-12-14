@@ -162,12 +162,12 @@
     ["KB", "Elevator – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 17640, 6531.8, "Morin", "00095226", "10/21/26", "Quote", "280 sf SLR-12-0 20 GA $5,196.80 + freight est. $1,335. Accessories, shop dwg, warranty not included (167 order shows ~$6.1k for those). Bid includes waterproofing.", "KB elevator roof"],
     ["KB", "Elevator – Louvers", "Extruded alum. louver w/ bird screen", 3750, 8100, "ADE Group", "email 08/10/26", "08/10/26", "Quote", "Greenheck ESD-435, 8 louvers / 67 sf with bird screen (proposal 50 sf).", "KB elevator louvers"],
     ["KB", "Elevator – Toe guard (perforated SS bevel guard)", "14 GA SS #4 perforated", 10120, null, "", "", "", "", "", ""],
-    ["KB", "Platform – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 160430, null, "", "", "", "", "", ""],
-    ["KB", "Platform – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 49915, null, "", "", "", "", "", ""],
-    ["KB", "Platform – Windscreen framing", "Kawneer 1600 CW", 109200, 66295, "Kawneer", "1191057E-001", "11/06/26", "Quote", "Kawneer 1600 windscreen CW.", "KB windscreen framing"],
-    ["KB", "Platform – Windscreen porcelain panels", "Porcelain enamel infill", 63200, null, "", "", "", "", "No quote yet. See mesh note.", ""],
-    ["KB", "Platform – Windscreen wire mesh", "SS woven wire mesh", 14375, 98414.5, "McNichols", "2026-3893512", "10/30/26", "Quote", "Techna 3150 316 mesh, 115 sheets (~4,220 sf) + 440 U-edging, incl. $977.60 freight. Proposal had only 125 sf mesh + 1,975 sf porcelain — if infill changed to mesh, compare with mesh + porcelain bids ($77,575).", "KB windscreen mesh"],
-    ["KB", "Platform – Louvers", "Extruded alum. louver w/ bird screen", 750, null, "", "", "", "", "", ""],
+    ["KB", "Control area – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 160430, null, "", "", "", "", "", ""],
+    ["KB", "Control area – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 49915, null, "", "", "", "", "", ""],
+    ["KB", "Control area – Windscreen framing", "Kawneer 1600 CW", 109200, 32080.47, "Kawneer", "1191057E-001", "11/06/26", "Quote", "Contract share only (platform CO removed): quote $66,295 is for AF takeoff KGS-HZ-102926 = 2,061.56 sf incl. the unapproved platform CO → $32.16/sf × 997.6 sf control-area windscreen (290B 702.4 + 290A 295.2) = $32,080.47. Quote expired 12/06 — requote for 997.6 sf.", "KB windscreen framing"],
+    ["KB", "Control area – Windscreen porcelain panels", "Porcelain enamel infill", 63200, null, "", "", "", "", "No quote yet. See mesh note.", ""],
+    ["KB", "Control area – Windscreen wire mesh", "SS woven wire mesh", 14375, 48127.79, "McNichols", "2026-3893512", "10/30/26", "Quote", "Contract share only (platform CO removed): full quote $98,414.50 (Techna 3150 316 mesh 115 sheets + 440 U-edging + $977.60 freight) is for takeoff 2,061.56 sf incl. the unapproved platform CO. Mesh $37.57/sf + edging scaled to 997.6 sf control-area windscreen, freight as quoted = $48,127.79. Assumes all 997.6 sf infill is mesh; proposal had 125 sf mesh + 1,975 sf porcelain (bids $77,575 together).", "KB windscreen mesh"],
+    ["KB", "Control area – Louvers", "Extruded alum. louver w/ bird screen", 750, null, "", "", "", "", "", ""],
     ["KB", "EMR – Standing seam roof", "Centria SRS / Morin SLR + underlayment", 20300, null, "", "", "", "", "", ""],
     ["KB", "EMR – Gutters, fascia, snow guard & SS trim", "SS & metal trim, gutters, leaders, snow guard", 7325, null, "", "", "", "", "", ""],
     ["KB", "EMR – Porcelain panels", "Porcelain enamel panels", 33280, null, "", "", "", "", "Porcelain moved to control-area rooms (~440 sf). Extech not used — new quote needed.", ""],
@@ -222,7 +222,7 @@
   const PRICE = {
     ac3: { rows: PRICE_AC3, src: 'Jaesik’s AC3 price schedule (snapshot)' },
     p7:  { rows: PRICE_P7, detail: true, orderLabel: 'Quote', bidLabel: 'Proposal',
-           src: 'proposal Ver #4 material budget (Ver #3 estimate workbook) vs vendor quotes and orders in 4. PO, snapshot 12/08/26. Extech not included' },
+           src: 'proposal Ver #4 material budget (Ver #3 estimate workbook) vs vendor quotes and orders in 4. PO, snapshot 12/08/26 (windscreen updated 12/14: platform CO removed). Extech not included. “Control area” = proposal’s “Platform Enclosure” (contract); the passenger-platform CO is not included' },
   };
 
   const cfg = window.AF_HUB_FIREBASE;
