@@ -18,6 +18,7 @@ python gen_config.py     -> ../project-config.js + ../img/
 | `seam2.py`, `dlo.py` | standing-seam hatch → roof sf / panel count; misc segment helpers |
 | `gen_all.py` | everything: KB + 167 (manual grid from 167-A-201/202/415/416), roofs (KGS-A-150/151, 167-A-412/413), key plans (KGS-A-103, 167-A-111) |
 | `gen_config.py` | p7data.json → project-config.js (seedUnits, p7geo, p7nav, p7hot) |
+| `ctrl_elev.py` | KB control-area elevations (A-402/A-203/A-204 = R290B, A-404/A-201/A-202 = R290A): material colours (p7plan kinds wsf/wm/wp/pe/emp/lv/rf/fg/co) + sf per control area (p7el). Run alone to re-render img/e*.png and patch project-config.js; gen_all/gen_config call it too |
 
 Page numbers and clip boxes are hard-coded for the Final-2 sets. A new drawing set
 means re-checking them. Unit keys must stay the same once the cloud has data:

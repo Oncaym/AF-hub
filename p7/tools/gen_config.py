@@ -5,7 +5,10 @@ os.makedirs(OUT+'/img',exist_ok=True)
 d=json.load(open(SRC+'/p7data.json'))
 F={f['key']:f for f in d['floors']}
 SIDE={'E':('East','东立面'),'S':('South','南立面'),'W':('West','西立面'),'N':('North','北立面'),'P':('Platform','站台层')}
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import ctrl_elev
 def short(k):
+    if k in ctrl_elev.ELEV: return ctrl_elev.ELEV[k][4]
     if k[:3].isdigit() and k[3:] in SIDE: return {'en':SIDE[k[3:]][0],'zh':SIDE[k[3:]][1]}
     return {'KBRE':{'en':'East roofs (A-151)','zh':'东侧屋面 (A-151)'},'KBRW':{'en':'West roofs (A-150)','zh':'西侧屋面 (A-150)'},
             'R533':{'en':'EL-533 roof','zh':'EL-533 屋面'},'R534':{'en':'EL-534 roof','zh':'EL-534 屋面'},
@@ -13,7 +16,7 @@ def short(k):
             'P134':{'en':'Plan · Mezzanine','zh':'平面 · 夹层'},'P139':{'en':'Plan · Control Area','zh':'平面 · 控制区'},
             'P135':{'en':'Plan · Mezzanine','zh':'平面 · 夹层'},'P140':{'en':'Plan · Control Area','zh':'平面 · 控制区'},
             'C167S':{'en':'Southbound','zh':'南行'},'C167N':{'en':'Northbound','zh':'北行'}}[k]
-ORDER=['KBKEY','535E','535S','535W','535N','P135','P140','536E','536S','536W','536N','P134','P139','KBRE','KBRW',
+ORDER=['KBKEY','535E','535S','535W','535N','P135','P140','E404','E201','E202','536E','536S','536W','536N','P134','P139','E402','E203','E204','KBRE','KBRW',
        '167KEY','533N','533E','533W','533S','533P','534N','534E','534W','534S','534P','C167S','C167N','R533','R534']
 assert set(ORDER)==set(F), set(F)^set(ORDER)
 for k in F:
@@ -26,8 +29,8 @@ for k in ORDER:
     floors.append(dict(key=k,name=nm,short=short(k),img='img/'+f['img'],imgDark='img/'+f['imgDark'],sheet=f['sheet'],size=f['size']))
 nav={'stations':[
   {'id':'KB','key':'KBKEY','name':'Kingsbridge Rd','groups':[
-     {'id':'EL535','name':{'en':'EL-535','zh':'EL-535'},'zones':['EL-535'],'floors':['535E','535S','535W','535N','P135','P140']},
-     {'id':'EL536','name':{'en':'EL-536','zh':'EL-536'},'zones':['EL-536'],'floors':['536E','536S','536W','536N','P134','P139']},
+     {'id':'EL535','name':{'en':'EL-535','zh':'EL-535'},'zones':['EL-535'],'floors':['535E','535S','535W','535N','P135','P140']+ctrl_elev.GROUP['EL535']},
+     {'id':'EL536','name':{'en':'EL-536','zh':'EL-536'},'zones':['EL-536'],'floors':['536E','536S','536W','536N','P134','P139']+ctrl_elev.GROUP['EL536']},
      {'id':'KBR','name':{'en':'Roofs','zh':'屋面'},'zones':['KB Roofs'],'floors':['KBRE','KBRW']}]},
   {'id':'S167','key':'167KEY','name':'167th St','groups':[
      {'id':'EL533','name':{'en':'EL-533','zh':'EL-533'},'zones':['EL-533'],'floors':['533N','533E','533W','533S','533P']},
@@ -196,6 +199,8 @@ return {{
   p7plan: {J(d.get('plans',{}))},
   /* control-area windscreen sf off KGS-A-545 (not tracked as pieces) */
   p7ws: {J(d.get('ws',{}))},
+  /* control-area elevations: sf by material per control area (tools/ctrl_elev.py) */
+  p7el: {J(d.get('el',{}))},
   /* piece geometry, percent of the sheet: [{{f: floorKey, x, y, w, h, poly?}}] */
   p7geo: {{
 {(','+chr(10)).join('    '+J(k)+':'+J(v) for k,v in geo.items())}

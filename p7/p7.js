@@ -28,7 +28,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var BUILD = 'p7·2026-11-19c';
+  var BUILD = 'p7·2026-12-14a';
   var P = window.PROJECT || {};
   var NAV = P.p7nav || { stations: [] };
   var GEO = P.p7geo || {};
@@ -36,10 +36,22 @@
   /* KB plans coloured by scope (Leo 11-13): colour only, status stays on the elevations */
   var PLAN = P.p7plan || {};
   var WS = P.p7ws || {};
+  /* KB control-area elevations (Leo 12-14): A-402/A-203/A-204 (R290B) and A-404/A-201/A-202 (R290A),
+     coloured by material like the plans (p7plan) + sf by material per control area (p7el, tools/ctrl_elev.py) */
+  var EL = P.p7el || {};
   var PLAN_LG = {
     enc: { c: '#5ab4dc', en: 'Elevator enclosure', zh: '电梯围护' },
     mp:  { c: '#a078dc', en: 'Exterior metal panel (EMR; room walls type 1/1A)', zh: '外墙金属板（EMR；房间 1/1A 墙）' },
-    ws:  { c: '#f05a82', en: 'Windscreen', zh: 'Windscreen' }
+    ws:  { c: '#f05a82', en: 'Windscreen', zh: 'Windscreen' },
+    wsf: { c: '#f05a82', en: 'Windscreen framing (Kawneer 1600)', zh: 'Windscreen 框（Kawneer 1600）' },
+    wm:  { c: '#00a6a6', en: 'Wire mesh panel (top strip)', zh: '钢丝网板（顶部一条）' },
+    wp:  { c: '#f2c14e', en: 'Porcelain enamel infill (windscreen)', zh: '搪瓷板（windscreen 内）' },
+    pe:  { c: '#e8743b', en: 'Porcelain enamel wall panel (09 78 10)', zh: '搪瓷墙板（09 78 10）' },
+    emp: { c: '#a078dc', en: 'Exterior metal panel (type 1/1A)', zh: '外墙金属板（1/1A）' },
+    lv:  { c: '#e03c3c', en: 'Louver', zh: '百叶' },
+    rf:  { c: '#5b7089', en: 'Standing-seam roof', zh: '直立锁边屋面' },
+    fg:  { c: '#2f6fdd', en: 'Fascia / gutter', zh: '檐口 / 天沟' },
+    co:  { c: '#8c8c8c', en: 'Platform windscreen (existing / CO) — not in contract', zh: '站台 windscreen（现有 / CO）— 不在合同内' }
   };
 
   var STAGES = ['', 'ordered', 'shop', 'site', 'installed'];
@@ -249,6 +261,7 @@
       if (PLAN[k]) {
         var g = st.groups.find(function (x) { return x.floors.indexOf(k) >= 0; });
         var gl = g ? all.filter(function (u) { return (g.zones || []).indexOf(u.zone) >= 0; }) : [];
+        if (EL[k]) h += elTable(EL[k], zh);
         h += '<div class="p7-sf-t">' + esc(g ? nm(g.name) : '') + (zh ? '（全部立面）' : ' (all elevations)') + '</div><table>' + sfRows(sumBy(gl));
         if (WS[k]) {
           h += '<tr class="p7-sf-x p7-sf-r' + (only === 'ws' ? ' on' : '') + '" onclick="P7.only(\'ws\')"><td><i class="p7-dot" style="background:' + PLAN_LG.ws.c + '"></i>' + 'Windscreen' + '</td><td class="num">≈ ' + fmt(WS[k].sf) + ' sf</td></tr>';
@@ -256,7 +269,7 @@
             h += '<tr class="p7-sf-src"><td>' + esc(r[lang()] || r.en) + ' · ' + esc(r.ref) + ' · ' + fmt(r.w_ft) + "' × " + fmt(r.h_ft) + "'</td><td class=\"num\">" + fmt(r.sf) + '</td></tr>';
           });
         }
-        if (PLAN[k].some(function (s) { return s.k === 'mp'; })) h += '<tr class="p7-sf-x p7-sf-r' + (only === 'mp' ? ' on' : '') + '" onclick="P7.only(\'mp\')"><td><i class="p7-dot" style="background:' + PLAN_LG.mp.c + '"></i>' + (zh ? '外墙金属板' : 'Ext. metal panel') + '</td><td class="num">' + (zh ? '待量' : 'TBD') + '</td></tr>';
+        if (PLAN[k].some(function (s) { return s.k === 'mp'; })) h += '<tr class="p7-sf-x p7-sf-r' + (only === 'mp' ? ' on' : '') + '" onclick="P7.only(\'mp\')"><td><i class="p7-dot" style="background:' + PLAN_LG.mp.c + '"></i>' + (zh ? '外墙金属板' : 'Ext. metal panel') + '</td><td class="num">' + mpOfGroup(g, zh) + '</td></tr>';
         h += '</table>';
       } else if (!isKey) {
         var on = units().filter(function (u) { return inBaseline(u) && (GEO[u.key] || []).some(function (x) { return x.f === k; }); });
@@ -266,6 +279,27 @@
         '<div class="p7-sf-note">' + (zh ? '已装 / 总量 · 按 Final-2 · 框不计（与玻璃重叠）' : 'installed / total · Final-2 · frames excluded (overlap glass)') + '</div>';
     }
     el.innerHTML = h;
+  }
+  /* control-area table (p7el): one row per material, the source lines under it */
+  function elTable(e, zh) {
+    var h = '<div class="p7-sf-t">' + esc(nm(e.title)) + ' · sf</div><table>';
+    e.rows.forEach(function (r) {
+      var c = (PLAN_LG[r.k] || {}).c || '#ccc';
+      h += '<tr class="p7-sf-x p7-sf-r' + (only === r.k ? ' on' : '') + '" onclick="P7.only(\'' + r.k + '\')"><td title="' + esc(r[lang()] || r.en) + '"><i class="p7-dot" style="background:' + c + '"></i>' +
+        (r.k === 'wm' ? '<b>' + esc(r[lang()] || r.en) + '</b>' : esc(r[lang()] || r.en)) + '</td><td class="num">' + (r.k === 'wm' ? '<b>≈ ' + fmt(r.sf) + ' sf</b>' : '≈ ' + fmt(r.sf) + ' sf') + '</td></tr>';
+      h += '<tr class="p7-sf-src"><td colspan="2">' + esc(r.ref) + '</td></tr>';
+      (r.sub || []).forEach(function (x) {
+        h += '<tr class="p7-sf-src"><td>' + esc(x[lang()] || x.en) + ' · ' + esc(x.ref) + '</td><td class="num">' + fmt(x.sf) + '</td></tr>';
+      });
+    });
+    return h + '</table>' + (e.note ? '<div class="p7-sf-note">' + esc(nm(e.note)) + '</div>' : '');
+  }
+  /* plan "Ext. metal panel" row: the control-area figure from the elevations of the same group */
+  function mpOfGroup(g, zh) {
+    var e = null;
+    (g ? g.floors : []).forEach(function (f) { if (!e && EL[f]) e = EL[f]; });
+    var r = e && e.rows.find(function (x) { return x.k === 'emp'; });
+    return r ? '≈ ' + fmt(r.sf) + ' sf' : (zh ? '待量' : 'TBD');
   }
   /* "show only one material" (Leo 11-19): click a legend item or an sf row; the rest fades out */
   var only = null;
@@ -284,7 +318,8 @@
         return '<span class="p7-lg p7-lgc' + (only === k ? ' on' : '') + '" onclick="P7.only(\'' + k + '\')"><i style="background:' + PLAN_LG[k].c + ';opacity:.75"></i>' + esc(PLAN_LG[k][lang()] || PLAN_LG[k].en) + '</span>';
       }).join('') + CARD_LINES.filter(function (c) { return pk[c.k]; }).map(function (c) {
         return '<span class="p7-lg p7-lgc' + (only === c.k ? ' on' : '') + '" onclick="P7.only(\'' + c.k + '\')"><i style="background:' + MAT[c.kinds[0]] + '"></i>' + esc(c.label) + '</span>';
-      }).join('') + '<span class="p7-hint">' + (lang() === 'zh' ? '范围色照 proposal；搪瓷墙板、LV 百叶是件，点它改状态；点图例或面积表只看一种材料' : 'Scope colours as in the proposal; porcelain walls and LV louvers are pieces — click to update; click a legend item or sf row to show one material') + '</span>';
+      }).join('') + (EL[lvl()] ? '<span class="p7-hint">' + (lang() === 'zh' ? '按图上 keynote 上色（只上色、不是件）；灰色 = 站台 windscreen（现有 / CO），不在合同内；面积见左上角' : 'Coloured by material from the sheet keynotes (colour only, no pieces); grey = platform windscreen (existing / CO), not in contract; sf in the window top left') + '</span>' :
+        '<span class="p7-hint">' + (lang() === 'zh' ? '范围色照 proposal；搪瓷墙板、LV 百叶是件，点它改状态；点图例或面积表只看一种材料' : 'Scope colours as in the proposal; porcelain walls and LV louvers are pieces — click to update; click a legend item or sf row to show one material') + '</span>');
     }
     if (view === 'material') {
       var st = stationById(cur.station), zs = {}, gl = {};
@@ -858,6 +893,16 @@
       '#p7Layer .p7-svg .p7-plan-enc{fill:none;stroke:rgba(90,180,220,.7);stroke-width:12;stroke-linejoin:round}',
       '#p7Layer .p7-svg .p7-plan-mp{fill:none;stroke:rgba(160,120,220,.72);stroke-width:12;stroke-linejoin:round}',
       '#p7Layer .p7-svg .p7-plan-ws{fill:none;stroke:rgba(240,90,130,.72);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}',
+      /* control-area elevations (filled, thin edge) */
+      '#p7Layer .p7-svg .p7-plan-wsf{fill:rgba(240,90,130,.10);stroke:rgba(240,90,130,.9);stroke-width:3;stroke-linejoin:round}',
+      '#p7Layer .p7-svg .p7-plan-wm{fill:rgba(0,166,166,.62);stroke:#007a7a;stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-wp{fill:rgba(242,193,78,.45);stroke:rgba(190,140,20,.8);stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-pe{fill:rgba(232,116,59,.45);stroke:rgba(200,90,30,.9);stroke-width:1;stroke-dasharray:4 2}',
+      '#p7Layer .p7-svg .p7-plan-emp{fill:rgba(160,120,220,.45);stroke:rgba(120,80,190,.9);stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-lv{fill:rgba(224,60,60,.7);stroke:#a01010;stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-rf{fill:rgba(91,112,137,.5);stroke:rgba(60,80,100,.9);stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-fg{fill:rgba(47,111,221,.6);stroke:#1d4fa8;stroke-width:1}',
+      '#p7Layer .p7-svg .p7-plan-co{fill:rgba(140,140,140,.35);stroke:rgba(110,110,110,.9);stroke-width:1.5;stroke-dasharray:6 4}',
       /* sf window */
       '#p7Sf{position:absolute;z-index:31;width:300px;max-width:calc(100% - 24px);background:var(--panel,#161b22);color:var(--text);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:8px 10px;font-size:11.5px;opacity:.96}',
       '#p7Sf .p7-sf-h{display:flex;align-items:center;gap:6px}', '#p7Sf .p7-sf-h b{font-size:12px}',

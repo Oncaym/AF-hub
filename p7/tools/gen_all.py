@@ -276,6 +276,9 @@ PLAN={}
 for fk,(pg,clip,sheet,nm,shapes) in PLANS.items():
     add_floor(fk,nm,KB,pg,clip,sheet,dpi=150)
     PLAN[fk]=[dict(k=s[0],pts=normpoly(clip,s[1]),open=(s[0]=='ws' and len(s)<3) or (len(s)>2 and s[2]=='open')) for s in shapes]
+# 12-14 (Leo): control-area elevations A-402/A-203/A-204 + A-404/A-201/A-202 coloured by material, sf per control area
+import ctrl_elev
+ELT=ctrl_elev.hook(KB,add_floor,PLAN,R)
 # ---------------- Interior porcelain enamel wall panels (09 78 10) + station louvers LV-x (Leo 11-19)
 # Porcelain = walls tagged wall type 2 / 2A on the enlarged room plans KGS-A-407..410 (A-603: porcelain
 # enamel wall panel system on one side). Lengths are the outer face on those 1/2" plans (door openings
@@ -351,7 +354,7 @@ PIECES[:]=glass_1211.split_canopies(PIECES)
 glass_1211.control_line(PIECES,add_floor,S7,norm,R)
 glass_1211.drop_side_lites(PIECES)
 glass_1211.apply_glass_sizes(PIECES)
-json.dump(dict(floors=FLOORS,pieces=PIECES,hot=HOT,plans=PLAN,ws=WSA),open(f'{OUT}/p7data.json','w'),ensure_ascii=False)
+json.dump(dict(floors=FLOORS,pieces=PIECES,hot=HOT,plans=PLAN,ws=WSA,el=ELT),open(f'{OUT}/p7data.json','w'),ensure_ascii=False)
 import collections
 print(len(FLOORS),'floors',len(PIECES),'pieces')
 print(collections.Counter(p['kind'] for p in PIECES))
