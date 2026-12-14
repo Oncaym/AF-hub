@@ -9,6 +9,12 @@
    mode 'read': the same Discord read with no Claude call (no API key needed):
    { transcript, images, last_id, more } — for when the split is done elsewhere,
    e.g. by Claude in Cowork while the API account has no credit.
+   mode 'post': the bot posts `text` to the board's channel (no Claude call,
+   no API key needed). Used by the twice-weekly design-team update written in
+   Cowork (12-14): Leo's PC and the cloud can't reach discord.com, so the
+   message goes through here. Longer than 2,000 characters → split at line
+   breaks into up to 5 messages. Mentions never ping (allowed_mentions empty).
+   Returns { posted, ids }.
    Body: {
      token:  Firebase ID token of the signed-in person (required),
      board:  'ac3',
@@ -194,6 +200,48 @@ async function pullDiscord(board, after) {
   return { text: lines.join('\n'), images, last_id: last, more, count: msgs.length, blind };
 }
 
+/* Split at line breaks so no piece is over Discord's 2,000-character limit. */
+function chunks(text, max = 1990) {
+  const out = []; let cur = '';
+  for (const line of String(text).split('\n')) {
+    let l = line;
+    while (l.length > max) { if (cur) { out.push(cur); cur = ''; } out.push(l.slice(0, max)); l = l.slice(max); }
+    if (cur && (cur.length + 1 + l.length) > max) { out.push(cur); cur = l; } else cur = cur ? cur + '\n' + l : l;
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+async function postDiscord(board, text) {
+  const token = process.env.DISCORD_BOT_TOKEN;
+  let map = {};
+  try { map = JSON.parse(process.env.DISCORD_CHANNELS || '{}'); } catch (e) { map = {}; }
+  const ch = map[board];
+  if (!token || !ch) return { error: `Discord is not connected for "${board}" yet: set DISCORD_BOT_TOKEN and DISCORD_CHANNELS in Vercel.` };
+  const t = String(text || '').trim();
+  if (!t) return { error: 'Nothing to post.' };
+  const parts = chunks(t);
+  if (parts.length > 5) return { error: `Too long: ${parts.length} messages (max 5). Shorten the update.` };
+  const ids = [];
+  for (const content of parts) {
+    const r = await fetch(`${DISCORD}/channels/${ch}/messages`, {
+      method: 'POST',
+      headers: { Authorization: 'Bot ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+    });
+    if (!r.ok) {
+      let code = 0; try { code = (await r.json()).code || 0; } catch (e) {}
+      const why = {
+        10003: 'the bot does not know this channel: the bot is not in that server yet, or the ID is not a channel ID',
+        50001: 'the bot cannot see this channel: add the bot in the channel\'s permissions',
+        50013: 'the bot needs "Send Messages" in this channel',
+      }[code] || (r.status === 401 ? 'the bot token is wrong' : '');
+      return { error: `Discord said ${r.status}${code ? ' / ' + code : ''}${why ? ': ' + why : ''}.`, posted: ids.length };
+    }
+    try { ids.push((await r.json()).id); } catch (e) { ids.push(null); }
+  }
+  return { posted: ids.length, ids };
+}
+
 function decodeJwt(t) {
   try { return JSON.parse(Buffer.from(String(t).split('.')[1], 'base64url').toString('utf8')); } catch (e) { return null; }
 }
@@ -221,13 +269,20 @@ export default async function handler(req, res) {
     try { body = JSON.parse(body); } catch (e) { return res.status(400).json({ error: 'Invalid JSON' }); }
   }
   const { token, board, mode, text, images, context } = body || {};
-  if (!['split', 'ask', 'pull', 'read'].includes(mode)) return res.status(400).json({ error: 'mode must be split, pull, read or ask' });
-  if (!apiKey && mode !== 'read') return res.status(500).json({ error: 'ANTHROPIC_API_KEY is not set in the Vercel project' });
+  if (!['split', 'ask', 'pull', 'read', 'post'].includes(mode)) return res.status(400).json({ error: 'mode must be split, pull, read, post or ask' });
+  if (!apiKey && mode !== 'read' && mode !== 'post') return res.status(500).json({ error: 'ANTHROPIC_API_KEY is not set in the Vercel project' });
   if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(String(board || ''))) return res.status(400).json({ error: 'board?' });
 
   let who;
   try { who = await isEditor(token, board); } catch (e) { who = null; }
   if (!who) return res.status(403).json({ error: 'Only design-board editors can use Claude here. Sign in again, or ask Leo to add you.' });
+
+  if (mode === 'post') {
+    let out;
+    try { out = await postDiscord(board, text); } catch (e) { out = { error: 'Could not post to Discord: ' + (e.message || e) }; }
+    if (out.error) return res.status(400).json({ error: out.error, posted: out.posted || 0 });
+    return res.status(200).json(out);
+  }
 
   let pulled = null, srcImages = images, srcText = text;
   if (mode === 'pull' || mode === 'read') {

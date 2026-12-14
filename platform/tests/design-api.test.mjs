@@ -146,5 +146,41 @@ r = await call({ token: EDITOR, board: 'ac3', mode: 'read', after: '1000' });
 ok(r.code === 200 && r.body.last_id === '1002' && r.body.images.length === 1 && /\[screenshot 0\]/.test(r.body.transcript) && !r.body.comments, 'read: transcript, screenshot and last id, no comments');
 ok(sent === null && discordHits[0].includes('after=1000'), 'read: Claude is never called');
 
+// post: the bot posts the twice-weekly design-team update (12-14), no Claude
+{
+  const base = globalThis.fetch; const posts = [];
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).startsWith('https://discord.com/') && opts && opts.method === 'POST') {
+      posts.push({ url: String(url), auth: opts.headers.Authorization, body: JSON.parse(opts.body) });
+      if (String(url).includes('/channels/503/')) return { ok: false, status: 403, json: async () => ({ code: 50013 }) };
+      return { ok: true, json: async () => ({ id: 'm' + posts.length }) };
+    }
+    return base(url, opts);
+  };
+  process.env.DISCORD_BOT_TOKEN = 'bot-token';
+  process.env.DISCORD_CHANNELS = JSON.stringify({ ac3: '555', p7: '556', bad: '503' });
+  sent = null;
+  r = await call({ token: OTHER, board: 'ac3', mode: 'post', text: 'hi' });
+  ok(r.code === 403 && !posts.length, 'post: non-editors never reach Discord');
+  r = await call({ token: EDITOR, board: 'hillview', mode: 'post', text: 'hi' });
+  ok(r.code === 400 && /not connected for "hillview"/.test(r.body.error) && !posts.length, 'post: only channels listed for that board');
+  r = await call({ token: EDITOR, board: 'p7', mode: 'post', text: '  ' });
+  ok(r.code === 400 && /Nothing to post/.test(r.body.error), 'post: empty text is refused');
+  r = await call({ token: EDITOR, board: 'p7', mode: 'post', text: '**P7 · Design team update**\n🔴 glass change <@123> @everyone' });
+  ok(r.code === 200 && r.body.posted === 1 && posts[0].url.endsWith('/channels/556/messages') && posts[0].auth === 'Bot bot-token', 'post: goes to the board\'s channel as the bot');
+  ok(posts[0].body.content.startsWith('**P7') && Array.isArray(posts[0].body.allowed_mentions.parse) && !posts[0].body.allowed_mentions.parse.length, 'post: text as sent, mentions never ping');
+  ok(sent === null, 'post: Claude is never called (works without API key)');
+  posts.length = 0;
+  const long = Array.from({ length: 60 }, (_, i) => '• line ' + i + ' ' + 'x'.repeat(60)).join('\n');
+  r = await call({ token: EDITOR, board: 'ac3', mode: 'post', text: long });
+  ok(r.code === 200 && r.body.posted === posts.length && posts.length === 3 && posts.every(p => p.body.content.length <= 2000), 'post: long text split into ≤2,000-character messages');
+  ok(posts.map(p => p.body.content).join('\n') === long, 'post: splitting loses nothing');
+  r = await call({ token: EDITOR, board: 'ac3', mode: 'post', text: 'y'.repeat(12000) });
+  ok(r.code === 400 && /max 5/.test(r.body.error), 'post: more than 5 messages is refused');
+  r = await call({ token: EDITOR, board: 'bad', mode: 'post', text: 'hi' });
+  ok(r.code === 400 && /Send Messages/.test(r.body.error), 'post: missing permission says what to fix');
+  globalThis.fetch = base;
+}
+
 console.log(`design api: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
