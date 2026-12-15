@@ -7,7 +7,7 @@
 <script>/* The desktop helper opens /design/?mini=1: that is now the chat (AF Helper). */
 if (/[?&]mini=1\b/.test(location.search)) location.replace('../assistant/' + location.hash);</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1419'/%3E%3Cpath d='M16 48l6-2 24-24-4-4-24 24z' fill='%234493f8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="design.css?v=20261016a">
+<link rel="stylesheet" href="design.css?v=20261215a">
 </head>
 <body>
 <header class="top">
@@ -26,6 +26,7 @@ if (/[?&]mini=1\b/.test(location.search)) location.replace('../assistant/' + loc
 
 <main id="app" hidden>
   <nav class="tabs" id="tabs">
+    <a class="tablink cb-tab" href="changes.html" data-board-link="changes.html" title="What changed — from Procore, email and meetings, updated Tue &amp; Fri">🔔 Changes</a>
     <button data-tab="review">Review comments<span class="n" id="nReview"></span></button>
     <button data-tab="drawings">Drawings<span class="n" id="nDrawings"></span></button>
     <a class="tablink" href="schedules.html" data-board-link="schedules.html" title="Excel schedules: import, automatic checks, issues">Schedules (Excel)</a>

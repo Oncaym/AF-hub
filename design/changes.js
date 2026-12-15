@@ -14,7 +14,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  const board = String(new URLSearchParams(location.search).get('board') || 'ac3').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'ac3';
+  const board = String(new URLSearchParams(location.search).get('board') || (/[#&]b=([^&]+)/.exec(location.hash) || [])[1] || 'ac3').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'ac3';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = d => { const t = new Date(String(d) + 'T00:00:00Z'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };

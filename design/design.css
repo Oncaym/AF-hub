@@ -161,3 +161,6 @@ body.mini .tbl .hide-s, body.mini .tbl th:nth-child(3), body.mini .tbl td:nth-ch
 .links { display: grid; gap: 8px; }
 .links a.card { display: block; text-decoration: none; color: var(--text); font-size: 14px; }
 .links a.card:hover { border-color: var(--accent); }
+
+/* 12-15: link to the design changes board, first in the tabs */
+.tabs a.tablink.cb-tab { color: var(--text); font-weight: 600; }
