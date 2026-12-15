@@ -33,8 +33,7 @@ ok(!REG.projects.some(p => p.databaseURL === D.databaseURL), 'no tracker shares 
   ok(!/af-hub-8f188-(ac3|lex)/.test(read('design/design-cloud.js') + read('design/changes.js')), 'design code names no tracker database');
   const ch = read('design/changes.html');
   ok(/src="firebase-config\.js/.test(ch) && /src="design-cloud\.js/.test(ch) && /src="changes\.js/.test(ch), 'design/changes.html signs in through the design database');
-  ok(!/\b(set|update|push|remove|transaction)\(/.test(read('design/changes.js')), 'design/changes.js only reads (no buttons, nothing written from the page)');
-  ok(/location\.replace\('changes\.html'/.test(read('design/index.html')), '/design/ opens the changes board (old board pages removed 12-15)');
+    ok(/location\.replace\('changes\.html'/.test(read('design/index.html')), '/design/ opens the changes board (old board pages removed 12-15)');
   ok(!/af-hub-8f188-(ac3|lex)|indexedDB\.open/.test(['engine', 'ops', 'cloud-store'].map(f => read('design/schedules/' + f + '.js')).join('')), 'schedules code (kept for the AF Helper) names no tracker database');
 }
 
@@ -158,20 +157,31 @@ c('history is appended', 'DRAFTER', 'set', '/boards/ac3/history/h2', { ts: NOW, 
 c('history cannot be rewritten', 'LEAD', 'set', '/boards/ac3/history/h1', { ts: NOW, user: P.LEAD.email, desc: 'x' }, false);
 c('history signed by someone else refused', 'DRAFTER', 'set', '/boards/ac3/history/h3', { ts: NOW, user: P.LEAD.email, desc: 'x' }, false);
 
-// Design changes board (design/changes.html, 12-15)
-const chg = who => ({ updated: 'Tue Dec 15, 2026', cards: [{ id: 'x', col: 'heads', title: 'T', date: '2026-12-07' }], _by: P[who].email, _ts: NOW });
+// Design changes board (design/changes.html, 12-15): meta + cards keyed by id + deleted
+const meta = who => ({ name: 'AC3', updated: 'Tue Dec 15, 2026', _by: P[who].email, _ts: NOW });
+const crd = (o = {}) => Object.assign({ title: 'W-12 back to original size', col: 'heads', date: '2026-12-07', tags: ['W-12'] }, o);
+const board = who => ({ meta: meta(who), cards: { 'w12-original': crd(), '-Nabc_1': crd({ col: 'done' }) } });
 c('design team reads the changes board', 'DRAFTER', 'read', '/changes/ac3', null, true);
 c('a board member reads the changes board', 'PMV', 'read', '/changes/ac3', null, true);
 c('a boss reads the changes board', 'BOSS', 'read', '/changes/ac3', null, true);
 c('staff on no list cannot read the changes board', 'STAFF', 'read', '/changes/ac3', null, false);
 c('tracker foreman cannot read the changes board', 'FOREMAN', 'read', '/changes/ac3', null, false);
-c('an editor writes the changes board, signed', 'LEAD', 'set', '/changes/ac3', chg('LEAD'), true);
-c('a board editor (PM) writes it too', 'PM', 'set', '/changes/ac3', chg('PM'), true);
-c('a viewer cannot write the changes board', 'PMV', 'set', '/changes/ac3', chg('PMV'), false);
-c('changes signed by someone else refused', 'LEAD', 'set', '/changes/ac3', chg('PM'), false);
-c('changes without cards refused', 'LEAD', 'set', '/changes/ac3', { updated: 'x', _by: P.LEAD.email, _ts: NOW }, false);
-c('changes for a board that does not exist refused', 'LEAD', 'set', '/changes/nope', chg('LEAD'), false);
-c('nobody deletes the changes board from a page', 'LEAD', 'set', '/changes/ac3', null, false);
+c('an editor writes the whole changes board', 'LEAD', 'set', '/changes/ac3', board('LEAD'), true);
+c('a board editor (PM) writes it too', 'PM', 'set', '/changes/ac3', board('PM'), true);
+c('the design team edits one card', 'DRAFTER', 'set', '/changes/ac3/cards/w12-original', crd({ hidden: true, edited: true, editedBy: P.DRAFTER.email }), true);
+c('the design team adds a card by hand', 'DRAFTER', 'set', '/changes/ac3/cards/-Nnew01', crd({ source: 'manual' }), true);
+c('the design team deletes a card and leaves a note', 'DRAFTER', 'update', '/changes/ac3', { 'cards/w12-original': null, 'deleted/w12-original': { by: P.DRAFTER.email, ts: NOW, title: 'x' } }, true);
+c('a viewer cannot edit a card', 'PMV', 'set', '/changes/ac3/cards/w12-original', crd(), false);
+c('a boss cannot edit a card', 'BOSS', 'set', '/changes/ac3/cards/w12-original', crd(), false);
+c('a card needs a known column', 'LEAD', 'set', '/changes/ac3/cards/x1', crd({ col: 'later' }), false);
+c('a card needs a date like 2026-12-07', 'LEAD', 'set', '/changes/ac3/cards/x1', crd({ date: 'Dec 7' }), false);
+c('a card needs a title', 'LEAD', 'set', '/changes/ac3/cards/x1', { col: 'heads', date: '2026-12-07' }, false);
+c('a delete note signed by someone else refused', 'DRAFTER', 'set', '/changes/ac3/deleted/x1', { by: P.LEAD.email, ts: NOW }, false);
+c('meta signed by someone else refused', 'LEAD', 'set', '/changes/ac3/meta', meta('PM'), false);
+c('unknown keys on the board refused', 'LEAD', 'set', '/changes/ac3/other', 'x', false);
+c('changes for a board that does not exist refused', 'LEAD', 'set', '/changes/nope', board('LEAD'), false);
+c('nobody deletes the whole changes board from a page', 'LEAD', 'set', '/changes/ac3', null, false);
+c('a picture for a card (write once)', 'DRAFTER', 'set', '/images/ac3/-Nimg1', { data: 'data:image/jpeg;base64,AAAA', _by: P.DRAFTER.email, _ts: NOW }, true);
 
 // Excel schedules (design/schedules.html)
 const sig = who => ({ _by: P[who].email, _ts: NOW });

@@ -6654,8 +6654,16 @@ function _injectHubButton() {
     const wh = anchor.parentNode.querySelector('a[href^="warehouse.html"]');
     (wh || a).insertAdjacentElement('afterend', m);
   }
+  // Leo 12-15: design changes board, left of Material (AC3 only for now).
+  if (['ac3'].indexOf(pid) >= 0 && !document.getElementById('designBtn')) {
+    const d = document.createElement('a');
+    d.id = 'designBtn'; d.className = 'btn'; d.href = '/design/changes.html?board=' + pid;
+    d.title = 'Design changes: what changed for the shop drawings (updated Tue & Fri)'; d.textContent = '✏️ Design';
+    const mb = document.getElementById('materialBtn');
+    if (mb) mb.insertAdjacentElement('beforebegin', d); else a.insertAdjacentElement('afterend', d);
+  }
   const st = document.createElement('style');
-  st.textContent = 'html.embed-mode #hubBtn,html.embed-mode #materialBtn{display:none!important}';
+  st.textContent = 'html.embed-mode #hubBtn,html.embed-mode #materialBtn,html.embed-mode #designBtn{display:none!important}';
   document.head.appendChild(st);
 }
 

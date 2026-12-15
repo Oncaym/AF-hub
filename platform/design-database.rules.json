@@ -72,13 +72,28 @@
       }
     },
 
-    // Design changes board (design/changes.html, Leo 12-15): written whole,
-    // twice a week, by an editor (Claude in Leo's browser); read like the board.
+    // Design changes board (design/changes.html, Leo 12-15): cards added twice a week
+    // (Claude in Leo's browser) and edited by editors — add, edit, move, hide, delete.
+    // Read like the board. A deleted card leaves /deleted/<id> so it is not added again.
     "changes": {
       "$board": {
         ".read": "auth != null && auth.token.email_verified == true && (root.child('allowlist').child(auth.token.email.replace('.', ',')).exists() || root.child('viewers').child(auth.token.email.replace('.', ',')).exists() || auth.token.boss == true || root.child('members').child($board).child(auth.token.email.replace('.', ',')).exists())",
         ".write": "auth != null && auth.token.email_verified == true && newData.exists() && (root.child('allowlist').child(auth.token.email.replace('.', ',')).exists() || root.child('members').child($board).child(auth.token.email.replace('.', ',')).val() == 'editor')",
-        ".validate": "root.child('boardInfo').child($board).exists() && newData.hasChildren(['updated', 'cards', '_by', '_ts']) && newData.child('updated').isString() && newData.child('_by').val() == auth.token.email"
+        ".validate": "root.child('boardInfo').child($board).exists()",
+        "meta": {
+          ".validate": "newData.hasChildren(['_by', '_ts']) && newData.child('_by').val() == auth.token.email"
+        },
+        "cards": {
+          "$id": {
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,60}$/) && newData.hasChildren(['title', 'col', 'date']) && newData.child('title').isString() && newData.child('title').val().length <= 300 && newData.child('col').val().matches(/^(change|heads|done)$/) && newData.child('date').val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          }
+        },
+        "deleted": {
+          "$id": {
+            ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() == auth.token.email"
+          }
+        },
+        "$other": { ".validate": false }
       }
     },
 
