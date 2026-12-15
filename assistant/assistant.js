@@ -339,7 +339,8 @@
   }
 
   // ------------------------------------------------- Excel schedules --
-  const SCHED_URL = b => '../design/schedules.html#b=' + encodeURIComponent(b);
+  // 12-15: the schedules page was removed with the old Design Board; the data and tools stay.
+  const SCHED_URL = b => null;
   const meShort = () => nameOf(DC.email);
   async function schedBoard(board) { needBoard(board); const s = await STORE.session(board); return { s, B: s.board() }; }
   function findFile(B, q) {

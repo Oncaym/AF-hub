@@ -27,17 +27,15 @@ ok(!REG.projects.some(p => p.databaseURL === D.databaseURL), 'no tracker shares 
   ok(fc.databaseURL === D.databaseURL, `design/firebase-config.js points at ${D.databaseURL} (got ${fc.databaseURL})`);
   ok(fc.projectId === REG.firebaseProject, 'design/firebase-config.js is the af-hub Firebase project');
   ok(!fc.authEmulatorUrl, 'design/firebase-config.js has no emulator setting');
-  const html = read('design/index.html');
-  ok(/src="firebase-config\.js/.test(html), 'design/index.html loads its own firebase-config.js');
+  const html = read('design/changes.html');
+  ok(/src="firebase-config\.js/.test(html), 'design/changes.html loads its own firebase-config.js');
   ok(!/src="\.\.\/ac3\/|src="\.\.\/lex\//.test(html), 'design/index.html loads nothing from a tracker folder');
-  ok(!/af-hub-8f188-(ac3|lex)/.test(read('design/design-cloud.js') + read('design/design-app.js')), 'design code names no tracker database');
+  ok(!/af-hub-8f188-(ac3|lex)/.test(read('design/design-cloud.js') + read('design/changes.js')), 'design code names no tracker database');
   const ch = read('design/changes.html');
   ok(/src="firebase-config\.js/.test(ch) && /src="design-cloud\.js/.test(ch) && /src="changes\.js/.test(ch), 'design/changes.html signs in through the design database');
   ok(!/\b(set|update|push|remove|transaction)\(/.test(read('design/changes.js')), 'design/changes.js only reads (no buttons, nothing written from the page)');
-  const sh = read('design/schedules.html');
-  ok(/src="firebase-config\.js/.test(sh) && /src="design-cloud\.js/.test(sh), 'design/schedules.html signs in through the design database');
-  ok(!/src="\.\.\/ac3\/|src="\.\.\/lex\//.test(sh), 'design/schedules.html loads nothing from a tracker folder');
-  ok(!/af-hub-8f188-(ac3|lex)|indexedDB\.open/.test(['engine', 'ops', 'cloud-store', 'ui'].map(f => read('design/schedules/' + f + '.js')).join('')), 'schedules code names no tracker database and keeps nothing only in the browser');
+  ok(/location\.replace\('changes\.html'/.test(read('design/index.html')), '/design/ opens the changes board (old board pages removed 12-15)');
+  ok(!/af-hub-8f188-(ac3|lex)|indexedDB\.open/.test(['engine', 'ops', 'cloud-store'].map(f => read('design/schedules/' + f + '.js')).join('')), 'schedules code (kept for the AF Helper) names no tracker database');
 }
 
 {

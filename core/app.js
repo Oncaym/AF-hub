@@ -6650,7 +6650,9 @@ function _injectHubButton() {
     const m = document.createElement('a');
     m.id = 'materialBtn'; m.className = 'btn'; m.href = '/material/?p=' + pid;
     m.title = 'Material price & account for this project'; m.textContent = '💰 Material';
-    a.insertAdjacentElement('afterend', m);
+    // Leo 12-15: Material sits between Warehouse and Drawings.
+    const wh = anchor.parentNode.querySelector('a[href^="warehouse.html"]');
+    (wh || a).insertAdjacentElement('afterend', m);
   }
   const st = document.createElement('style');
   st.textContent = 'html.embed-mode #hubBtn,html.embed-mode #materialBtn{display:none!important}';
