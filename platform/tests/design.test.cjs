@@ -31,6 +31,9 @@ ok(!REG.projects.some(p => p.databaseURL === D.databaseURL), 'no tracker shares 
   ok(/src="firebase-config\.js/.test(html), 'design/index.html loads its own firebase-config.js');
   ok(!/src="\.\.\/ac3\/|src="\.\.\/lex\//.test(html), 'design/index.html loads nothing from a tracker folder');
   ok(!/af-hub-8f188-(ac3|lex)/.test(read('design/design-cloud.js') + read('design/design-app.js')), 'design code names no tracker database');
+  const ch = read('design/changes.html');
+  ok(/src="firebase-config\.js/.test(ch) && /src="design-cloud\.js/.test(ch) && /src="changes\.js/.test(ch), 'design/changes.html signs in through the design database');
+  ok(!/\b(set|update|push|remove|transaction)\(/.test(read('design/changes.js')), 'design/changes.js only reads (no buttons, nothing written from the page)');
   const sh = read('design/schedules.html');
   ok(/src="firebase-config\.js/.test(sh) && /src="design-cloud\.js/.test(sh), 'design/schedules.html signs in through the design database');
   ok(!/src="\.\.\/ac3\/|src="\.\.\/lex\//.test(sh), 'design/schedules.html loads nothing from a tracker folder');
@@ -156,6 +159,21 @@ c('a screenshot must be an image', 'DRAFTER', 'set', '/images/ac3/m3', stamp('DR
 c('history is appended', 'DRAFTER', 'set', '/boards/ac3/history/h2', { ts: NOW, user: P.DRAFTER.email, desc: 'x' }, true);
 c('history cannot be rewritten', 'LEAD', 'set', '/boards/ac3/history/h1', { ts: NOW, user: P.LEAD.email, desc: 'x' }, false);
 c('history signed by someone else refused', 'DRAFTER', 'set', '/boards/ac3/history/h3', { ts: NOW, user: P.LEAD.email, desc: 'x' }, false);
+
+// Design changes board (design/changes.html, 12-15)
+const chg = who => ({ updated: 'Tue Dec 15, 2026', cards: [{ id: 'x', col: 'heads', title: 'T', date: '2026-12-07' }], _by: P[who].email, _ts: NOW });
+c('design team reads the changes board', 'DRAFTER', 'read', '/changes/ac3', null, true);
+c('a board member reads the changes board', 'PMV', 'read', '/changes/ac3', null, true);
+c('a boss reads the changes board', 'BOSS', 'read', '/changes/ac3', null, true);
+c('staff on no list cannot read the changes board', 'STAFF', 'read', '/changes/ac3', null, false);
+c('tracker foreman cannot read the changes board', 'FOREMAN', 'read', '/changes/ac3', null, false);
+c('an editor writes the changes board, signed', 'LEAD', 'set', '/changes/ac3', chg('LEAD'), true);
+c('a board editor (PM) writes it too', 'PM', 'set', '/changes/ac3', chg('PM'), true);
+c('a viewer cannot write the changes board', 'PMV', 'set', '/changes/ac3', chg('PMV'), false);
+c('changes signed by someone else refused', 'LEAD', 'set', '/changes/ac3', chg('PM'), false);
+c('changes without cards refused', 'LEAD', 'set', '/changes/ac3', { updated: 'x', _by: P.LEAD.email, _ts: NOW }, false);
+c('changes for a board that does not exist refused', 'LEAD', 'set', '/changes/nope', chg('LEAD'), false);
+c('nobody deletes the changes board from a page', 'LEAD', 'set', '/changes/ac3', null, false);
 
 // Excel schedules (design/schedules.html)
 const sig = who => ({ _by: P[who].email, _ts: NOW });
