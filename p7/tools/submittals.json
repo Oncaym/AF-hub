@@ -1,6 +1,228 @@
 [
-  {"id": "sub_p7_01", "number": "#1", "title": "Sample — GL-3 ceramic frit wall glazing, standalone street-level elevators (2 pcs)", "spec": "08 81 00", "scope": "167th St", "submittedDate": "2026-08-06", "status": "submitted", "rev": "Rev0", "returnedDate": "", "reviews": {}, "ballInCourt": "", "note": "Transmittal 08062026-01 · folder: Submittal #1 Sample_167th_GL-3"},
-  {"id": "sub_p7_02", "number": "#2", "title": "PD — Morin SLR standing seam roofing panel (PD, profile, color chart, test reports, UL 580 Class 90, mfr qualification, sample warranties)", "spec": "07 41 13", "scope": "KB & 167th St", "submittedDate": "2026-11-09", "status": "submitted", "rev": "Rev0", "returnedDate": "", "reviews": {}, "ballInCourt": "", "note": "Transmittal P7_PD_11092026 · no shop drawings (elevator set to follow); asked GC to pick color + send final structural dwgs · folder: Submittal #2_Morin Roof System"},
-  {"id": "sub_p7_03", "number": "#3", "title": "Sample — Morin roof panel color chips: RFC-1 Colonial Red, RFC-2 Bright Silver (2 each)", "spec": "07 41 13", "scope": "KB & 167th St", "submittedDate": "2026-11-10", "status": "submitted", "rev": "Rev0", "returnedDate": "", "reviews": {}, "ballInCourt": "", "note": "Transmittal P7_SP_11102026 · 167th elev roof Bright Silver · KB elev roof Bright Silver · KB control area & stairs Colonial Red · folder: Submittal #3 Sample_Morin Standing Seam Roof Chip Samples"},
-  {"id": "sub_p7_04", "number": "#4", "title": "PD package (14 items) — Kawneer Clearwall, Alucobond Plus, OldCastle GL-2/3/4/5, INPS-4LF film, ADE louver, interior porcelain enamel (EMR), McNichols mesh, Dowsil 795 / 995, AF warranty", "spec": "07 91 00 · 08 48 00 · 08 81 00 · 08 91 19 · 09 78 10 · 10 71 23", "scope": "KB & 167th St", "submittedDate": "", "status": "draft", "rev": "Rev0", "returnedDate": "", "reviews": {}, "ballInCourt": "", "note": "Not sent — draft cover AF_Transmittal_P7_PD_11092026_DRAFT (dated 11/18, Transmittal 11182026-1) · folder: Submittal #4 PD Package"}
+ {
+  "id": "sub_p7_01",
+  "number": "#1",
+  "title": "Sample — GL-3 ceramic frit wall glazing samples (2 pcs)",
+  "spec": "08 81 00",
+  "scope": "167th · street-level elevator glazing",
+  "submittedDate": "2026-08-06",
+  "status": "submitted",
+  "rev": "Rev0",
+  "returnedDate": "",
+  "reviews": {},
+  "ballInCourt": "",
+  "note": "Transmittal 08062026-01 · Sent 08/06. Folder: Submittal #1 Sample_167th_GL-3."
+ },
+ {
+  "id": "sub_p7_02",
+  "number": "#2",
+  "title": "PD — Morin SLR standing seam roofing panel: PD, panel profile, color chart, test reports (ASTM E1592, E283/E331, E1680/E1646, E2140), UL 580 Class 90 (591A / 180), mfr qualification, sample warranties (20-yr finish, 10-yr material & workmanship, 20-yr weathertightness)",
+  "spec": "07 41 13",
+  "scope": "KB & 167th · roofs",
+  "submittedDate": "2026-11-09",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-11-30",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – Profile → #6 (P7_PD_11092026.001, sent 12/02); elevator roof color → #5 (sent 12/02)",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11092026 · Sent. No shop drawings (elevator-specific set to follow). Cover asks GC to pick the color and to send final structural drawings. Folder: Submittal #2_Morin Roof System. Returned 11/30 (Forte 074113.16-01~06): -01 PD AAN · -02 Profile R&R (KB: profile missing intermediate stiffening ribs) · -03 Color chart AAN (Colonial Red OK for stair & canopy; 167th elevator roofs Bright Silver; elevator hoistway roof color to be submitted separately) · -04/-05/-06 ACK. · Action: Profile → #6 (P7_PD_11092026.001, sent 12/02); elevator roof color → #5 (sent 12/02)"
+ },
+ {
+  "id": "sub_p7_03",
+  "number": "#3",
+  "title": "Sample — Morin roof panel color chips: RFC-1 Colonial Red, RFC-2 Bright Silver (2 each)",
+  "spec": "07 41 13",
+  "scope": "KB & 167th · roof color",
+  "submittedDate": "2026-11-10",
+  "status": "submitted",
+  "rev": "Rev0",
+  "returnedDate": "",
+  "reviews": {},
+  "ballInCourt": "",
+  "note": "Transmittal P7_SP_11102026 · Sent. Proposed: 167th elevator roof Bright Silver · KB elevator roof Bright Silver · KB control area & stairs Colonial Red. Folder: Submittal #3 Sample_Morin Standing Seam Roof Chip Samples."
+ },
+ {
+  "id": "sub_p7_04",
+  "number": "#4",
+  "title": "PD — A Kawneer Clearwall SBI curtain wall · B Alucobond Plus · K AF sample warranty",
+  "spec": "08 48 00",
+  "scope": "KB · elevator hoistway enclosure",
+  "submittedDate": "2026-11-19",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-04",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – Clearwall -01 R&R: spec 084800 2.11.A.1 requires Clearwall SBIT – for SBI submit a formal Substitution Request (Div 01) and resubmit system PD (options marked), details, finish, test reports, sample warranty (see RFI #001). -02 color R&R: Permafluor (AAMA 2605) to match PPG Bright Silver + physical finish sample + PPG applicator certificate. -11 AF warranty: one warranty per spec section, 5 yrs from Substantial Completion per 1.11.A. ACM: finish / thickness / attachment / NFPA 285 assembly on shop dwgs + delegated calcs.",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11192026 · Sent 11/19. Forte submitted 11/24 as 084800-xx. Returned (Urbahn, L. Castro): -01 Clearwall SBI PD R&R (12/04) · -02 Clearwall color chart R&R (12/04) · -03 Applicator Certificate AAN (12/04; PPG cert 01/01/2019, confirm current) · -04 Clearwall test reports AAN (12/04; screw spline only, SBI data with -01 resubmittal) · -06 Alucobond Plus PD AAN (12/04) · -07 ACM color chart AAN (12/07) · -08 ICC ESR-1185 AAN (12/04) · -09 NFPA 285 analysis AAN (12/04) · -11 AF sample warranty R&R (12/08), AAN copy dated 12/10 also on file. -05 / -10 not in IN folder. Folder: Submittal #4 PD Package\\08 48 00 Glazed Elevator Hoistway Enclosures; returns: IN\\2. PD & Sample\\RAR\\Kawneer Clearwall, \\Alucobond and ACK or AAN\\Kawneer Clearwall, \\Alucobond. · Action: Clearwall -01 R&R: spec 084800 2.11.A.1 requires Clearwall SBIT – for SBI submit a formal Substitution Request (Div 01) and resubmit system PD (options marked), details, finish, test reports, sample warranty (see RFI #001). -02 color R&R: Permafluor (AAMA 2605) to match PPG Bright Silver + physical finish sample + PPG applicator certificate. -11 AF warranty: one warranty per spec section, 5 yrs from Substantial Completion per 1.11.A. ACM: finish / thickness / attachment / NFPA 285 assembly on shop dwgs + delegated calcs."
+ },
+ {
+  "id": "sub_p7_04_0881",
+  "number": "#4",
+  "title": "PD — C OldCastle laminated glass + GL-2 / GL-3 / GL-4 / GL-5 data · D INPS-4LF film · K AF sample warranty",
+  "spec": "08 81 00",
+  "scope": "KB & 167th · glass, protective film",
+  "submittedDate": "2026-11-19",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-16",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – INPS film: -09 R&R – product does not comply with spec 2.13, resubmit a compliant film; -10 R&R – test reports for the compliant product; -11 R&R – no film mfr warranty, submit INPS-4LF sample warranty per 08 81 00 1.7K with the correct years. Glass items AAN; physical glazing samples to follow under separate cover.",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11192026 · Sent 11/19. Returned (Forte 088100-xx): -02 SentryGlas interlayer AAN (12/08) · -03 OldCastle silk-screened glass AAN (12/08) · -08 GL-5 performance data AAN (12/14) · -09 INPS-4LF film R&R (12/16) · -10 film test reports R&R (12/16) · -11 film sample warranty R&R. -04~-07 (GL-2/3/4 data, AF warranty) not in IN folder yet. Folder: Submittal #4 PD Package\\08 81 00 Glass Glazing; returns: IN\\2. PD & Sample\\ACK or AAN\\OBE, RAR\\INPS Film. · Action: INPS film: -09 R&R – product does not comply with spec 2.13, resubmit a compliant film; -10 R&R – test reports for the compliant product; -11 R&R – no film mfr warranty, submit INPS-4LF sample warranty per 08 81 00 1.7K with the correct years. Glass items AAN; physical glazing samples to follow under separate cover."
+ },
+ {
+  "id": "sub_p7_04_0891",
+  "number": "#4",
+  "title": "PD — E ADE fixed louver (Greenheck EHH-401) · K AF sample warranty",
+  "spec": "08 91 19",
+  "scope": "KB · enclosure louvers",
+  "submittedDate": "2026-11-19",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-11",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – Resubmit a louver model that meets spec (frame and blade ≥ 0.080\" nominal) with AMCA-licensed test data; finish 3-coat 70% PVDF (AAMA 2605) to match PPG Bright Silver #UC55028LB + physical sample on aluminum (2-coat not accepted); EPD and warranty for the conforming model; warranty 10 yrs from Substantial Completion (spec 08 91 19 1.11), not from shipment.",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11192026 · Sent 11/19. Returned 12/11 (Forte 089119-xx): -02 ADE / Greenheck EHH-401 R&R · -03 AMCA certified rating AAN · -04 color chart R&R · -05 EPD R&R · -06 sample warranty R&R. Folder: Submittal #4 PD Package\\08 91 19 Fixed Louvers; returns: IN\\2. PD & Sample\\RAR\\ADE Louver, ACK or AAN\\ADE Louver. · Action: Resubmit a louver model that meets spec (frame and blade ≥ 0.080\" nominal) with AMCA-licensed test data; finish 3-coat 70% PVDF (AAMA 2605) to match PPG Bright Silver #UC55028LB + physical sample on aluminum (2-coat not accepted); EPD and warranty for the conforming model; warranty 10 yrs from Substantial Completion (spec 08 91 19 1.11), not from shipment."
+ },
+ {
+  "id": "sub_p7_04_0978",
+  "number": "#4",
+  "title": "PD — F interior porcelain enamel panel · K AF sample warranty",
+  "spec": "09 78 10",
+  "scope": "KB · interior porcelain enamel panels",
+  "submittedDate": "",
+  "status": "draft",
+  "rev": "Rev0",
+  "returnedDate": "",
+  "reviews": {},
+  "ballInCourt": "",
+  "note": "Transmittal P7_PD_11192026 · Not sent. Split by spec section per Jean (11/18): one cover + package per spec, all under Submittal #4 / P7_PD_11182026; item letters A–K kept; AF sample warranty (K) in every package. Folder: Submittal #4 PD Package\\09 78 10 Interior Porcelain Enamel Panels."
+ },
+ {
+  "id": "sub_p7_04_1071",
+  "number": "#4",
+  "title": "PD — G McNichols wire mesh · H Kawneer 1600 Wall System 1 · K AF sample warranty",
+  "spec": "10 71 23",
+  "scope": "KB · East & West Control Area windscreen",
+  "submittedDate": "2026-11-19",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-15",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – McNichols mesh -01 R&R: mesh 316L No. 4 brushed, U-edging 316L 12 ga, channel 1/2\" x 7/8\" 12 ga per 2.4B. -02 R&R: terms of sale not accepted – signed project-specific McNichols warranty, 1 yr from Substantial Completion per 1.10C, enforceable by MTA C&D, plus a mesh panel fabricator warranty. Kawneer 1600 items AAN / ACK.",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11192026 · Sent 11/19. Returned 12/15 (Forte 107123-xx): -01 McNichols wire mesh R&R · -02 mesh sample warranty R&R · -03 Kawneer 1600 AAN · -04 PPG approved applicator certificate ACK · -05 Kawneer customer letter ACK · -06 Kawneer sample warranty AAN · -07 AF sample warranty AAN. (-04 / -05 are filed under IN\\...\\ACK or AAN\\Kawneer Clearwall.) Folder: Submittal #4 PD Package\\10 71 23 Windscreen and Wire Mesh Panels; returns: RAR\\Wire Mesh, ACK or AAN\\Kawneer 1600. · Action: McNichols mesh -01 R&R: mesh 316L No. 4 brushed, U-edging 316L 12 ga, channel 1/2\" x 7/8\" 12 ga per 2.4B. -02 R&R: terms of sale not accepted – signed project-specific McNichols warranty, 1 yr from Substantial Completion per 1.10C, enforceable by MTA C&D, plus a mesh panel fabricator warranty. Kawneer 1600 items AAN / ACK."
+ },
+ {
+  "id": "sub_p7_04_0791",
+  "number": "#4",
+  "title": "PD — I Dowsil 795 · J Dowsil 995 · K AF sample warranty",
+  "spec": "07 91 00",
+  "scope": "KB & 167th · joint sealants",
+  "submittedDate": "2026-11-19",
+  "status": "revise-resubmit",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-16",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "revise-resubmit",
+     "response": "RAR – -06 AF sample warranty R&R: resubmit one warranty per spec section; sealant installer warranty 2 yrs per spec; final executed warranty at closeout. Dowsil 795 / 995 items AAN.",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11192026 · Sent 11/19. Returned (Forte 079100-xx): -02 Dowsil 795 sample warranty AAN (12/08) · -03 Dowsil 995 PD AAN (12/08) · -05 Dowsil 995 sample warranty AAN (12/08) · -06 AF sample warranty R&R (12/08) · -07 Dowsil 795 PD AAN (12/16). -02/-03/-05 also on file as _RWC copies (12/14). Folder: Submittal #4 PD Package\\07 91 00 Preformed Joint Seals; returns: RAR\\Silicone, ACK or AAN\\DOWSIL795, \\DOWSIL 995. · Action: -06 AF sample warranty R&R: resubmit one warranty per spec section; sealant installer warranty 2 yrs per spec; final executed warranty at closeout. Dowsil 795 / 995 items AAN."
+ },
+ {
+  "id": "sub_p7_05",
+  "number": "#5",
+  "title": "PD — Morin Premium Metallic color chart: Bright Silver 439RZ1827M (Fluropon Classic)",
+  "spec": "07 41 13.16",
+  "scope": "KB · elevator hoistway roof color",
+  "submittedDate": "2026-12-02",
+  "status": "approved-as-noted",
+  "rev": "Rev0",
+  "returnedDate": "2026-12-16",
+  "reviews": {
+   "Rev0": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "reviewed",
+     "response": "APN",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_12022026 · Sent 12/02. Transmittal ID per cover P7_PD_12022026 (log had P7_PD_12012026). Separate elevator roof color per DOR comment on 074113.16-03.R0. KGS-A-602 Paint Colors #13 elevator hoistway roofs = color 6 (PPG Silver Bright #UC55028LB). Chip sent in #3 (RFC-2). Folder: Submittal #5 PD_KB Elevator Roof Color Chart. Returned 12/16: Forte 074113.16-09.R0 AAN (IN\\2. PD & Sample\\ACK or AAN\\Morin roof)."
+ },
+ {
+  "id": "sub_p7_06",
+  "number": "#6",
+  "title": "PD — Morin SLR-12-2 standing seam panel profile (with intermediate stiffening ribs)",
+  "spec": "07 41 13.16",
+  "scope": "KB & 167th · roofs",
+  "submittedDate": "2026-12-02",
+  "status": "approved-as-noted",
+  "rev": "Rev1",
+  "returnedDate": "2026-12-16",
+  "reviews": {
+   "Rev1": [
+    {
+     "party": "DOR (Urbahn / Stantec)",
+     "status": "reviewed",
+     "response": "APN – DOR note: profile with intermediate stiffening ribs shall be used for 167th St; show rib details in the elevator shop drawings.",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  "ballInCourt": "DOR (Urbahn / Stantec)",
+  "note": "Transmittal P7_PD_11092026.001 · Sent 12/02 (cover \"Transmittal #6: P7_PD_11092026.001\"). Rev1 of #2: resubmits Forte 074113.16-02.R0 (R&R 11/30). Intermediate stiffening rib details to follow in the elevator-specific shop drawings. Folder: Submittal #6 PD_Morin SLR-12-2 Profile. Returned 12/16: Forte 074113.16-02.R1 AAN (IN\\2. PD & Sample\\ACK or AAN\\Morin roof). · Action: DOR note: profile with intermediate stiffening ribs shall be used for 167th St; show rib details in the elevator shop drawings."
+ }
 ]
