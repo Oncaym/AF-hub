@@ -5269,7 +5269,8 @@ function saveSubmittal() {
   if (!Array.isArray(state.submittals)) state.submittals = [];
   if (editingSubmittalIdx !== null) {
     entry.id = state.submittals[editingSubmittalIdx].id;
-    state.submittals[editingSubmittalIdx] = entry;
+    // 12-18: keep fields the form does not edit (P7 board: short, who, todo, boardCol).
+    state.submittals[editingSubmittalIdx] = Object.assign({}, state.submittals[editingSubmittalIdx], entry);
   } else {
     entry.id = 'sub_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     state.submittals.push(entry);

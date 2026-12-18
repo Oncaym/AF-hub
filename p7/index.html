@@ -104,7 +104,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
 <script src="firebase-config.js?v=20261016a"></script>
-<script src="project-config.js?v=20261218a"></script>
+<script src="project-config.js?v=20261218b"></script>
 <script src="../core/cloud-sync.js?v=20261006a"></script>
 
 
@@ -3157,7 +3157,7 @@ document.addEventListener('DOMContentLoaded', applyThemeUI);
         <option value="revise-resubmit">Revise &amp; Resubmit</option>
         <option value="rejected">Rejected</option>
       </select>
-      <button class="btn" onclick="openAddSubmittal()" style="font-size:12px;padding:6px 10px">+ Add Submittal</button>
+      <button class="btn" id="subViewBtn" onclick="p7SubView()" style="font-size:12px;padding:6px 10px;margin-right:6px">☰ Table</button><button class="btn" onclick="openAddSubmittal()" style="font-size:12px;padding:6px 10px">+ Add Submittal</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -3169,6 +3169,22 @@ document.addEventListener('DOMContentLoaded', applyThemeUI);
         <tbody id="submittalsBody"></tbody>
       </table>
     </div>
+    <div id="submittalsBoard"></div>
+<style>
+#submittalsBoard{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;padding:12px 2px 4px;align-items:start}
+.sb-col{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px}
+.sb-h{font-weight:600;font-size:13px;margin:2px 4px 8px;display:flex;justify-content:space-between}.sb-h span{color:var(--text-dim);font-weight:400}
+.sb-card{background:var(--surface,var(--card,rgba(127,127,127,.06)));border:1px solid var(--border);border-left:4px solid #888;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12.5px}
+.sb-act .sb-card{border-left-color:#d9534f}.sb-send .sb-card{border-left-color:#e8912d}.sb-wait .sb-card{border-left-color:#3b82c4}.sb-done .sb-card{border-left-color:#3aa76d}
+.sb-quiet{opacity:.65}.sb-top{font-size:11px;color:var(--text-dim);display:flex;gap:6px}.sb-top em{margin-left:auto;font-style:normal}.sb-late{color:#d9534f;font-weight:600}
+.sb-t{font-weight:600;font-size:14px;margin:2px 0 3px;cursor:pointer}.sb-t:hover{text-decoration:underline}
+.sb-who{font-size:11.5px;color:var(--text-dim);margin-bottom:4px}
+.sb-i{display:flex;gap:6px;align-items:flex-start;padding:3px 0;border-top:1px dashed var(--border);cursor:pointer}.sb-i input{margin-top:2px}
+.sb-i span{flex:1}.sb-i a{opacity:0;cursor:pointer;color:var(--text-dim)}.sb-i:hover a{opacity:.8}
+.sb-done span{text-decoration:line-through;color:var(--text-dim)}
+.sb-add{width:100%;margin-top:5px;font-size:12px;background:transparent;color:var(--text);border:1px dashed var(--border);border-radius:6px;padding:4px 6px}
+@media(max-width:900px){#submittalsBoard{grid-template-columns:1fr 1fr}}@media(max-width:560px){#submittalsBoard{grid-template-columns:1fr}}
+</style>
   </section>
 
   <p class="last-updated" data-om-id="17a02737:1298"><span data-i18n="footer_updated" data-om-id="17a02737:1299">Last updated</span>: <span id="lastUpdated" data-om-id="17a02737:1300">5/22/2026, 10:13:13 AM</span> · <span data-i18n="footer_autosave" data-om-id="17a02737:1301">Auto-saved in browser</span></p>
@@ -3463,9 +3479,9 @@ document.addEventListener('DOMContentLoaded', applyThemeUI);
 
 <script type="application/json" id="__embedded_state"></script>
 <script src="../core/app-log.js?v=20261006a"></script>
-<script src="../core/app.js?v=20261215b"></script>
+<script src="../core/app.js?v=20261218a"></script>
 <script src="../core/fab.js?v=20261016a"></script>
-<script src="p7.js?v=20261214a"></script>
+<script src="p7.js?v=20261218b"></script>
 <script src="../core/tosend.js?v=20261019e"></script>
 <!-- boot handled inside app.js (core) -->
 <!-- F-059 (2026-09-17): loaded from the hub, NOT copied into this repo.

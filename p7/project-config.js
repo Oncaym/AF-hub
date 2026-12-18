@@ -738,6 +738,35 @@ return {
         const gone = before - s.submittals.length;
         return upd + ' updated, ' + add + ' added' + (gone ? ', combined #4 draft row replaced' : '');
       } }
+    /* 12-18 (Leo): Submittal BOARD (p7.js). Short card titles, who to chase, and a to-do list of the
+       DOR R&R items per row. Only fills fields a row does not have yet; #2 is closed by #5 / #6. */
+    , { id: 'p7-submittal-board-1218', note: 'Submittal board: short titles, follow-up, to-do items',
+      apply(s) {
+        if (!Array.isArray(s.submittals)) s.submittals = Object.values(s.submittals || {});
+        const B = {
+          sub_p7_04: ['Clearwall + ACM', 'Kawneer · PPG', ['Substitution Request for SBI (RFI #001)', 'Resubmit Clearwall PD + SBI test data', 'Bright Silver 3-coat finish sample', 'PPG applicator cert (current)', 'AF warranty: 5 yrs from SC', 'Forte: returns -05 / -10 missing']],
+          sub_p7_04_0891: ['Louvers', 'Airolite · ADE', ['Compliant model, blade/frame ≥ 0.080"', '3-coat PVDF Bright Silver sample', 'EPD', '10-yr warranty from SC', 'Airolite quote']],
+          sub_p7_04_0881: ['Glass + protective film', 'INPS · Forte', ['Film that meets spec 2.13', 'Film test reports', 'Film mfr warranty (1.7K)', 'Forte: returns -04 ~ -07 missing', 'Glass samples (separate cover)']],
+          sub_p7_04_1071: ['Wire mesh', 'McNichols', ['316L No. 4, 12 ga U-edge + channel', 'Signed McNichols warranty, 1 yr from SC', 'Mesh fabricator warranty']],
+          sub_p7_04_0791: ['Sealants', 'AF', ['AF warranty: one per spec, installer 2 yrs']],
+          sub_p7_04_0978: ['Porcelain panels', 'AF', ['Finish package', 'Send to Forte']],
+          sub_p7_01: ['GL-3 frit glass samples', 'Forte', ['Ask Forte for the return']],
+          sub_p7_03: ['Roof color chips', 'Forte', ['Ask Forte for the return']],
+          sub_p7_05: ['Elevator roof color', '', []],
+          sub_p7_06: ['Roof profile with ribs', 'Design team', ['Rib details in 167th shop drawings']],
+          sub_p7_02: ['Roofing PD', '', [], 'done'],
+        };
+        let n = 0; const at = '2026-12-18T19:00:00.000Z';
+        s.submittals.forEach(r => {
+          const b = r && B[r.id]; if (!b) return;
+          if (!r.short) r.short = b[0];
+          if (!r.who && b[1]) r.who = b[1];
+          if (!Array.isArray(r.todo)) r.todo = b[2].map(t => ({ t, done: false, at, by: 'claude' }));
+          if (b[3] && !r.boardCol) r.boardCol = b[3];
+          n++;
+        });
+        return n + ' rows';
+      } }
   ],
 
   i18n: {

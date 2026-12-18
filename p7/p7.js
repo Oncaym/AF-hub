@@ -1060,3 +1060,69 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   console.log('[p7] Package 7 module ' + BUILD + ' loaded');
 })();
+
+/* ============================================================================
+   Submittal BOARD (Leo, 2026-12-18) — the Submittal Log shown as a to-do board.
+   Same data as the table (state.submittals); each row may carry:
+     short     card title            who       who to follow up
+     todo      [{t, done, at, by}]   boardCol  'act'|'send'|'wait'|'done' (overrides status)
+   Columns come from status unless boardCol is set. Ticks / new items save
+   through core saveState, so everyone on the P7 tracker sees them live.
+   ========================================================================== */
+(function () {
+  const COLS = [
+    ['act',  '🔴 Resubmit', 'Revise & resubmit — we owe something'],
+    ['send', '🟠 Not sent', 'Draft — not sent yet'],
+    ['wait', '🔵 Waiting on DOR', 'Sent — no return yet'],
+    ['done', '🟢 Done', 'Approved / closed'],
+  ];
+  const colOf = s => s.boardCol || (
+    /revise|reject/.test(s.status) ? 'act' :
+    s.status === 'draft' ? 'send' :
+    /approved/.test(s.status) ? 'done' : 'wait');
+  let mode = 'board';
+  try { mode = localStorage.getItem('p7_sub_view') || 'board'; } catch (e) {}
+  const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const days = d => d ? Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 864e5) : null;
+  const me = () => { try { const u = window.CloudSync && CloudSync.currentUser && CloudSync.currentUser(); return (u && (u.email || '')).split('@')[0]; } catch (e) { return ''; } };
+
+  function render() {
+    const host = document.getElementById('submittalsBoard');
+    const wrap = document.querySelector('#submittalsSection .table-wrap');
+    const btn = document.getElementById('subViewBtn');
+    if (!host) return;
+    const board = mode === 'board';
+    host.style.display = board ? '' : 'none';
+    if (wrap) wrap.style.display = board ? 'none' : '';
+    const flt = document.getElementById('submittalFilter'); if (flt) flt.style.display = board ? 'none' : '';
+    if (btn) btn.textContent = board ? '☰ Table' : '▦ Board';
+    if (!board) return;
+    const L = Array.isArray(state && state.submittals) ? state.submittals : [];
+    const ro = typeof _noEdit === 'function' && _noEdit();
+    host.innerHTML = COLS.map(([k, lab, tip]) => {
+      const cards = L.map((s, i) => ({ s, i })).filter(x => x.s && colOf(x.s) === k);
+      return `<div class="sb-col sb-${k}"><div class="sb-h" title="${tip}">${lab}<span>${cards.length}</span></div>` +
+        cards.map(({ s, i }) => {
+          const T = Array.isArray(s.todo) ? s.todo : [];
+          const open = T.filter(t => t && !t.done).length;
+          const d = k === 'wait' ? days(s.submittedDate) : null;
+          const meta = k === 'wait' ? (d != null ? `sent ${d} days ago` : 'sent') :
+                       s.returnedDate ? `back ${String(s.returnedDate).slice(5).replace('-', '/')}` : '';
+          return `<div class="sb-card${k === 'done' && !open ? ' sb-quiet' : ''}">
+            <div class="sb-top"><b>${esc(s.number)}</b> ${esc(s.spec)}${meta ? `<em${d > 30 ? ' class="sb-late"' : ''}>${meta}</em>` : ''}</div>
+            <div class="sb-t" onclick="editSubmittal(${i})" title="Open full details">${esc(s.short || s.title)}</div>
+            ${s.who ? `<div class="sb-who">👤 ${esc(s.who)}${T.length ? ` · <b>${open}</b> left` : ''}</div>` : ''}
+            ${T.map((t, j) => t ? `<label class="sb-i${t.done ? ' sb-done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} ${ro ? 'disabled' : ''} onchange="p7SubTick(${i},${j},this.checked)"><span>${esc(t.t)}</span>${ro ? '' : `<a onclick="event.preventDefault();p7SubDel(${i},${j})" title="Remove">✕</a>`}</label>` : '').join('')}
+            ${ro ? '' : `<input class="sb-add" placeholder="+ add" onkeydown="if(event.key==='Enter'&&this.value.trim()){p7SubAdd(${i},this.value.trim());}">`}
+          </div>`;
+        }).join('') + '</div>';
+    }).join('');
+  }
+  function save(msg) { if (typeof saveState === 'function') saveState(false, msg); render(); }
+  window.p7SubTick = (i, j, v) => { const s = state.submittals[i]; if (!s || !s.todo || !s.todo[j]) return; s.todo[j].done = !!v; s.todo[j].at = new Date().toISOString(); s.todo[j].by = me(); save(`Submittal ${s.number} ${s.spec}: ${v ? '✓' : '↺'} ${s.todo[j].t}`); };
+  window.p7SubAdd = (i, t) => { const s = state.submittals[i]; if (!s) return; if (!Array.isArray(s.todo)) s.todo = []; s.todo.push({ t: t.slice(0, 200), done: false, at: new Date().toISOString(), by: me() }); save(`Submittal ${s.number} ${s.spec}: + ${t}`); };
+  window.p7SubDel = (i, j) => { const s = state.submittals[i]; if (!s || !s.todo || !s.todo[j]) return; if (!confirm('Remove "' + s.todo[j].t + '"?')) return; s.todo.splice(j, 1); save(`Submittal ${s.number} ${s.spec}: removed an item`); };
+  window.p7SubView = () => { mode = mode === 'board' ? 'table' : 'board'; try { localStorage.setItem('p7_sub_view', mode); } catch (e) {} render(); if (mode === 'table') renderSubmittals(); };
+  const base = window.renderSubmittals;
+  if (typeof base === 'function') window.renderSubmittals = function () { const r = base.apply(this, arguments); try { render(); } catch (e) { console.warn('sub board', e); } return r; };
+})();
